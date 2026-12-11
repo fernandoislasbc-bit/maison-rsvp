@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // Per Se Group staff party invitation: short links to share with staff.
+      { source: '/perse', destination: '/experiences/per-se-staff-party/index.html', permanent: false },
+      { source: '/perse/admin', destination: '/experiences/per-se-staff-party/admin.html', permanent: false },
       // The trends piece is refreshed yearly; its URL is now evergreen.
       {
         source: '/journal/2025-luxury-wedding-website-trends',

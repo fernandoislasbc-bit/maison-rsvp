@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Neil & Riley platform data (runtime)
 .nr-data/
+
+# Per Se staff party RSVPs (runtime data)
+.staff-party-data/

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RSVPs — Blanc de Blancs</title>
+<style>
+:root{--ink:#1d1d1f;--mute:#3a3a3c;--line:#d2d2d7;--gold:#9a7a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f5f5f7;color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:40px max(5vw,16px) 70px}
+h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.03em;margin:0;line-height:1.1}
+.eyebrow{color:var(--gold);font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 16px inherit;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.kpis div,.tallies section,.card{background:#fff;border-radius:18px;padding:16px 18px}
+.kpis div{flex:1 1 150px}.kpis b{display:block;font-size:34px;font-weight:600;line-height:1.1}
+.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-bottom:24px}
+.tallies h2{font-size:19px;margin:0 0 8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 2.4em;gap:8px;padding:4px 0}
+.trow b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:#e8e8ed;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.tw{overflow-x:auto;background:#fff;border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e8e8ed;vertical-align:top}
+th{background:#fafafc;font-weight:600;white-space:nowrap}
+td.no{color:#d70015}
+.login{max-width:400px;margin:12vh auto;text-align:center}
+.login input{width:100%;min-height:50px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;margin:18px 0 12px}
+.login input:focus{outline:none;border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.18)}
+.err{color:#d70015;min-height:1.4em}.note{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="card login" id="login">
+    <span class="eyebrow">Blanc de Blancs</span>
+    <h1>Organiser sign-in</h1>
+    <input type="password" id="pw" autocomplete="current-password" aria-label="Password" placeholder="Password" required>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+
+  <div id="view" hidden>
+    <div class="top">
+      <div><span class="eyebrow">Blanc de Blancs · Organiser view</span><h1>Every RSVP and meal choice</h1></div>
+      <div><button class="btn" id="csv" type="button">Download spreadsheet (.csv)</button> <button class="btn ghost" id="refresh" type="button">Refresh</button> <button class="btn ghost" id="out" type="button">Sign out</button></div>
+    </div>
+    <div class="kpis"><div><b id="kYes">0</b>attending</div><div><b id="kNo">0</b>declined</div><div><b id="kTot">0</b>replies in total</div></div>
+    <div class="tallies" id="tallies"></div>
+    <div class="tw"><table><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Side</th><th>Drink</th><th>Song</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const API = '/api/staff-party/admin';
+const MENU = {
+  Mains: ['main', ['Hamburger','Cheeseburger','Bacon cheeseburger','Vegetarian burger','Plain dog','Red Truck dog','Smoked brisket sandwich','Smoked chicken sandwich']],
+  Sides: ['side', ['Fries','Garlic fries','No side']],
+  Drinks: ['drink', ['Red Truck water','Assorted pop','San Pellegrino']]
+};
+let pw = '';
+try { pw = sessionStorage.getItem('bdb-admin') || ''; } catch(e){}
+
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+
+function render(rows){
+  const yes = rows.filter(r => r.att === 'yes');
+  $('kYes').textContent = yes.length; $('kNo').textContent = rows.length - yes.length; $('kTot').textContent = rows.length;
+  const tal = $('tallies'); tal.textContent = '';
+  Object.entries(MENU).forEach(([label, [key, items]]) => {
+    const sec = el('section'); sec.appendChild(el('h2', label));
+    const counts = items.map(i => [i, yes.filter(r => r[key] === i).length]);
+    const max = Math.max(1, ...counts.map(c => c[1]));
+    counts.forEach(([i, c]) => { const row = el('div', null, 'trow'); const bar = el('div', null, 'bar'); const fill = el('i'); fill.style.width = (c / max * 100) + '%'; bar.appendChild(fill); row.append(el('span', i), el('b', String(c)), bar); sec.appendChild(row); });
+    tal.appendChild(sec);
+  });
+  const tb = $('rows'); tb.textContent = '';
+  if (!rows.length){ const tr = el('tr'); const td = el('td', 'No RSVPs yet.', 'note'); td.colSpan = 8; tr.appendChild(td); tb.appendChild(tr); return; }
+  rows.forEach(r => { const tr = el('tr');
+    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.drink, r.song, r.msg].forEach((v, i) => tr.appendChild(el('td', v || '', i === 2 && r.att !== 'yes' ? 'no' : '')));
+    tb.appendChild(tr); });
+}
+
+async function load(){
+  $('err').textContent = '';
+  let res;
+  try { res = await fetch(API, { headers: { 'x-admin-password': pw }, cache: 'no-store' }); }
+  catch(e){ $('err').textContent = 'Could not reach the server.'; return; }
+  const j = await res.json().catch(() => ({}));
+  if (res.status === 503 && j.error === 'not_configured'){ $('err').textContent = 'The organiser password has not been set on the server yet (STAFF_PARTY_ADMIN_PASSWORD).'; return; }
+  if (!res.ok || !j.ok){ $('err').textContent = j.error || 'Sign-in failed.'; try { sessionStorage.removeItem('bdb-admin'); } catch(e){} $('login').hidden = false; $('view').hidden = true; return; }
+  try { sessionStorage.setItem('bdb-admin', pw); } catch(e){}
+  $('login').hidden = true; $('view').hidden = false; render(j.rows || []);
+}
+
+$('login').addEventListener('submit', e => { e.preventDefault(); pw = $('pw').value; load(); });
+$('refresh').addEventListener('click', load);
+$('out').addEventListener('click', () => { pw = ''; try { sessionStorage.removeItem('bdb-admin'); } catch(e){} $('view').hidden = true; $('login').hidden = false; $('pw').value = ''; });
+$('csv').addEventListener('click', async () => {
+  const res = await fetch(API + '?format=csv', { headers: { 'x-admin-password': pw }, cache: 'no-store' });
+  if (!res.ok){ $('err').textContent = 'Download failed — sign in again.'; return; }
+  const url = URL.createObjectURL(await res.blob());
+  const a = el('a'); a.href = url; a.download = 'staff-party-rsvps.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+if (pw) load(); else $('pw').focus();
+}
+</script>
+</body>
+</html>

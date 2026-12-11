@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-api="/api/staff-party/rsvp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blanc de Blancs — Per Se Group Staff Party</title>
+<meta name="claude:search" content="An invitation and RSVP page for a team's annual all-white staff party. Guests open a sealed envelope that reveals a champagne-toast film, read the evening's highlights, dress code and venue, then accept or decline and pick their food-truck meal and drink. Ivory, gold and candlelit brown, like an engraved gala invitation or wedding RSVP site, with an organiser list of every guest's choices.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean, confident, Apple-like — an all-white gala presented with calm product-page polish.
+   IDEA: an engraved invitation sealed in an envelope; opening it pours the champagne.
+   PICTURE: the toast film full-bleed behind a gilt-framed card, bubbles rising through grain.
+   COLOUR and TYPE: white and #f5f5f7 fields, near-black ink, one champagne accent; SF Pro (system) with Inter fallback.
+   LAYOUT: envelope → film hero with card → letter + venue photo → particulars → RSVP with menu → organiser list. */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f5f5f7;--ink:#1d1d1f;--mute:#3a3a3c;--gold:#9a7a45;--gold2:#1d1d1f;--line:#d2d2d7;--paper:#ffffff;--sd:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--sd);font-weight:600;letter-spacing:-.025em;line-height:1.07;text-wrap:balance;margin:0}
+.script{font-family:var(--sd);color:var(--gold);font-weight:600;letter-spacing:-.01em}
+.rule .script{font-size:19px}
+.foil{background:linear-gradient(100deg,#a9813d 0%,#f6e3ae 22%,#c99b4c 38%,#fff4d2 50%,#b98a3f 64%,#f2d899 80%,#9c7533 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite}
+@keyframes foil{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.grain{display:none;position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.rule{display:flex;align-items:center;gap:14px;color:var(--gold);justify-content:center}
+.rule::before,.rule::after{content:"";height:1px;flex:1;max-width:140px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{transform:scaleX(-1)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<style>
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#ffffff 0%,#e8e8ed 80%);transition:opacity 1.4s ease .9s,visibility 0s 2.4s;perspective:1400px}
+#gate.open{opacity:0;visibility:hidden}
+.env{position:relative;width:min(560px,88vw);aspect-ratio:1.55;filter:drop-shadow(0 30px 50px rgba(0,0,0,.18));cursor:pointer;border:0;padding:0;background:none;transition:transform 1.2s cubic-bezier(.6,0,.2,1) .7s}
+#gate.open .env{transform:translateY(40vh) scale(.9)}
+.env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:6px}
+.env .back{background:linear-gradient(160deg,#f7f2e8,#e3d7bf)}
+.env .front{background:
+  linear-gradient(to top right,#f1e9d9 49.6%,transparent 50%) left/50.2% 100% no-repeat,
+  linear-gradient(to top left,#ede3d0 49.6%,transparent 50%) right/50.2% 100% no-repeat,
+  linear-gradient(to top,#e6dac3 0 52%,transparent 52%);z-index:3}
+.env .flap{z-index:4;clip-path:polygon(0 0,100% 0,50% 58%);background:linear-gradient(180deg,#faf5ec,#e2d4b6);transform-origin:top;transition:transform 1s cubic-bezier(.5,0,.2,1),z-index 0s .5s}
+#gate.open .flap{transform:rotateX(180deg);z-index:1}
+.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;background:#fffdf8;border-radius:3px;display:grid;place-items:center;text-align:center;color:#3b2a14;box-shadow:inset 0 0 0 6px #fffdf8,inset 0 0 0 7px #c9a55e;transition:transform 1.1s cubic-bezier(.3,0,.2,1) .45s}
+#gate.open .card{transform:translateY(-62%)}
+.env .card .script{color:#1d1d1f;font-size:clamp(28px,5.4vw,40px);line-height:1.05;letter-spacing:-.03em}
+.env .card small{display:block;font-size:14px;color:#6e6e73;margin-top:6px}
+.seal{position:absolute;z-index:5;left:50%;top:56%;width:clamp(70px,15vw,96px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc9e,#c39a4a 55%,#8a6528);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 -4px 8px rgba(0,0,0,.3),inset 0 3px 6px rgba(255,248,220,.6);display:grid;place-items:center;font:600 clamp(20px,3.6vw,28px) var(--sd);color:#6b4c1b;text-shadow:0 1px 0 rgba(255,240,200,.6);transition:transform .6s ease,opacity .5s ease;animation:pulse 2.4s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(107,76,27,.45)}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#gate.open .seal{transform:scale(1.4) rotate(-20deg);opacity:0;animation:none}
+.tap{position:absolute;bottom:max(6vh,28px);left:0;right:0;text-align:center;color:var(--mute);font-size:15px;letter-spacing:.06em;animation:breath 2.4s ease-in-out infinite}
+@keyframes breath{50%{opacity:.4}}
+#gate.open .tap{opacity:0}
+</style>
+<div id="gate" role="dialog" aria-label="Your invitation">
+  <button class="env" id="openEnv" aria-label="Open the invitation">
+    <span class="back"></span>
+    <span class="card"><span><span class="script">Blanc de Blancs</span><small>Per Se Group · Annual Staff Party</small></span></span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal">PS</span>
+  </button>
+  <p class="tap">Tap the seal to open · sound on</p>
+</div>
+
+<nav class="nav" aria-label="Page"><b>Per Se Group</b><div><a class="hide" href="#letter">The evening</a><a class="hide" href="#details">Details</a><a class="pill" href="#rsvp">RSVP</a></div></nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,18px);background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);font-size:14px}
+.nav b{font-weight:600}.nav div{display:flex;align-items:center;gap:22px}.nav a{color:#1d1d1f;text-decoration:none;opacity:.85}.nav a:hover{opacity:1}.nav .pill{background:#1d1d1f;color:#fff;opacity:1;padding:6px 14px;border-radius:999px;font-weight:500}
+@media(max-width:600px){.nav .hide{display:none}}
+.hero{--ink:#f5f5f7;--mute:rgba(245,245,247,.88);--line:rgba(255,255,255,.28);--gold:#e9d5a6;--gold2:#ffffff;color:var(--ink);position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:90px max(5vw,18px) 70px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transform:scale(1.04);filter:saturate(.92) contrast(1.05)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 70% at 50% 50%,rgba(0,0,0,.15),rgba(0,0,0,.6) 100%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 82%,#fff)}
+.hero::after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,226,160,.16) 50%,transparent 60%);animation:leak 9s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes leak{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
+#fizz{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.inv{width:min(660px,100%);text-align:center;padding:clamp(34px,6vw,58px) clamp(22px,5vw,56px);background:rgba(22,22,24,.48);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.18);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.inv::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(244,226,173,.9),rgba(255,255,255,.08) 35%,rgba(255,255,255,.05) 65%,rgba(214,178,106,.85));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.inv>*{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+body.ready .inv>*{opacity:1;transform:none}
+body.ready .inv>*:nth-child(2){transition-delay:.25s}body.ready .inv>*:nth-child(3){transition-delay:.55s}body.ready .inv>*:nth-child(4){transition-delay:.7s}body.ready .inv>*:nth-child(5){transition-delay:.85s}body.ready .inv>*:nth-child(6){transition-delay:1s}
+body.ready .inv h1{animation:trackin 1.8s cubic-bezier(.2,.7,.2,1) .2s both,foil 7s ease-in-out 2s infinite}
+@keyframes trackin{from{letter-spacing:.25em;filter:blur(14px);opacity:0}to{letter-spacing:-.04em;filter:blur(0);opacity:1}}
+.inv .script{font-size:19px;display:block;line-height:1.2;margin-bottom:10px}
+.inv h1{font-size:clamp(46px,9vw,88px);letter-spacing:-.04em;padding-bottom:.08em}
+.inv .sub{color:var(--mute);margin:14px auto 22px;max-width:42ch}
+.when{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;border-block:1px solid var(--line);margin:0 auto 26px;max-width:540px}
+.when div{flex:1 1 140px;padding:12px 10px}
+.when div+div{border-left:1px solid var(--line)}
+@media(max-width:600px){.when div:nth-child(3){border-left:0;border-top:1px solid var(--line);flex-basis:100%}}
+.when b{display:block;font:600 clamp(17px,2.3vw,21px)/1.15 var(--sd);color:var(--gold2);letter-spacing:-.02em;white-space:nowrap}
+.when span{font-size:13px;color:var(--mute)}
+.count{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin-bottom:28px}
+.count div{width:clamp(58px,14vw,74px);padding:10px 0 6px;border-radius:14px;background:rgba(255,255,255,.12)}
+.count b{display:block;font:600 clamp(26px,5vw,34px)/1 var(--sd);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.count span{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid #1d1d1f;background:#1d1d1f;color:#fff;font-size:17px;font-weight:500;letter-spacing:-.01em;text-decoration:none;cursor:pointer;box-shadow:none;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn:hover{transform:scale(1.02);background:#000}
+.hero .btn{background:#fff;color:#1d1d1f;border-color:#fff}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:transparent;color:#1d1d1f;border-color:#1d1d1f}
+.sound{position:absolute;right:max(3vw,14px);bottom:max(3vw,14px);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.scrollcue{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<header class="hero" id="top">
+  <video id="film" src="toast.mp4" poster="poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="fizz" aria-hidden="true"></canvas>
+  <div class="inv">
+    <span class="script">Per Se Group · Annual Staff Party</span>
+    <h1 class="foil">Blanc de Blancs</h1>
+    <p class="sub">A glamorous all-white evening to celebrate another incredible year together and welcome the new one in style.</p>
+    <div class="when">
+      <div><b>Mon, Jan 11</b><span>2027</span></div>
+      <div><b>6:30 – 9:30 pm</b><span>doors at 6:30</span></div>
+      <div><b>Acquafarina</b><span>location</span></div>
+    </div>
+    <div class="count" id="count" aria-label="Countdown to the party">
+      <div><b id="cd-d">00</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>mins</span></div><div><b id="cd-s">00</b><span>secs</span></div>
+    </div>
+    <a class="btn" href="#rsvp">RSVP by December 31</a>
+  </div>
+  <button class="sound" id="sound" aria-label="Turn sound on" title="Sound">♪</button>
+  <span class="scrollcue" aria-hidden="true"></span>
+</header>
+
+<!-- ============ LETTER + WHAT'S IN STORE ============ -->
+<style>
+.eve{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.16);margin:0}
+.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.photo.in img{transform:scale(1)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(0,0,0,.55));pointer-events:none}
+.photo figcaption{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:600 22px var(--sd);color:#fff;z-index:1;letter-spacing:-.02em}
+.eve h2{font-size:clamp(34px,4.6vw,50px)}
+.eve .script{font-size:19px;display:block;margin-bottom:8px}
+.letter{color:var(--mute);margin:18px 0 0}
+.letter p{margin:0 0 14px}
+.store{list-style:none;margin:26px 0 0;padding:0}
+.store li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line);align-items:start}
+.store li:last-child{border-bottom:1px solid var(--line)}
+.store svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.3;margin-top:3px}
+.store b{font-weight:500;color:var(--ink)}
+.store span{color:var(--mute);font-size:16px}
+@media(max-width:760px){.eve{grid-template-columns:minmax(0,1fr)}.photo{max-width:380px;width:100%;margin:0 auto;aspect-ratio:1/1.1}}
+</style>
+<section class="band" id="letter">
+  <div class="wrap eve">
+    <figure class="photo reveal"><img src="venue.jpg" alt="The candlelit bar at Acquafarina, lined with glowing bottles and green banker's lamps"><figcaption>Acquafarina</figcaption></figure>
+    <div class="reveal">
+      <span class="script">Dear Per Se Group Team,</span>
+      <h2>An evening to celebrate us</h2>
+      <div class="letter">
+        <p>We're excited to invite you to our Annual Staff Party! As another incredible year comes to a close, it's time to celebrate our collective achievements, enjoy an evening of laughter and connection, and welcome the new year together in style.</p>
+        <p>We look forward to bringing everyone under one roof for an unforgettable evening of great company, delicious food and fabulous entertainment.</p>
+      </div>
+      <ul class="store" aria-label="What's in store">
+        <li><svg viewBox="0 0 24 24"><rect x="2" y="8" width="14" height="9" rx="1"/><path d="M16 11h3l3 3v3h-6M6 19a2 2 0 1 0 0-.1M18 19a2 2 0 1 0 0-.1"/></svg><div><b>Food trucks</b><br><span>Multiple trucks serving delicious bites — choose your meal when you RSVP.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M7 12l-5-3v6zM17 12l5-3v6z"/></svg><div><b>Candy table &amp; drinks</b><br><span>A fabulous candy table and delicious drinks all night.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V5l11-2v13"/></svg><div><b>Live DJ</b><br><span>Great music to keep the celebration going.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-5-7-5-6-1 1 2 6 1 6 1zM12 9c2-5 7-5 6-1-1 2-6 1-6 1z"/></svg><div><b>Prizes &amp; giveaways</b><br><span>Exciting surprises throughout the evening.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M8 3l4 4 4-4M8 3L4 7l3 14h10l3-14-4-4"/></svg><div><b>Best Dressed Award — for each store</b><br><span>Bring your fashion A-game and compete for the title at your location.</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><div><b>Charity raffle &amp; 50/50 draw</b><br><span>Raffle tickets are $1 each, with all proceeds supporting a local food bank.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT BAND ============ -->
+<style>
+.statement{position:relative;min-height:min(86svh,820px);display:grid;place-items:center;overflow:hidden;isolation:isolate;color:#fff;text-align:center;padding:80px max(5vw,18px)}
+.sbg{position:absolute;inset:-18% 0;z-index:-2;background:url(still.jpg) center/cover;filter:saturate(.85) brightness(.62);will-change:transform}
+.statement::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 50%,transparent,rgba(0,0,0,.55)),linear-gradient(#fff,transparent 14%,transparent 86%,var(--bg2))}
+.statement .script{color:#e9d5a6;font-size:19px;display:block;margin-bottom:14px}
+.statement h2{font-size:clamp(52px,10vw,128px);letter-spacing:-.045em;line-height:.98;color:#fff}
+.statement p{margin:22px auto 0;max-width:40ch;color:rgba(255,255,255,.9);font-size:19px}
+.hair{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 0;color:#e9d5a6;font-size:12px}
+.hair::before,.hair::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,#e9d5a6)}.hair::after{transform:scaleX(-1)}
+</style>
+<section class="statement" aria-label="Theme">
+  <div class="sbg" id="sbg" aria-hidden="true"></div>
+  <div class="reveal">
+    <span class="script">The theme</span>
+    <h2>An evening<br>in white.</h2>
+    <p>Crisp whites, champagne elegance and understated luxury. Dress to impress in your most glamorous white ensemble.</p>
+    <div class="hair" aria-hidden="true">✦</div>
+  </div>
+</section>
+
+<!-- ============ PARTICULARS ============ -->
+<style>
+.details{background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))}
+.details h2{font-size:clamp(34px,5vw,48px);text-align:center;margin:8px 0 clamp(30px,5vw,54px)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.tile{position:relative;padding:30px 26px 28px;border-radius:22px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:transform .4s,border-color .4s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.1),inset 0 0 0 1px rgba(154,122,69,.45)}
+.tile{overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.tile::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(233,213,166,.35),transparent 60%)}
+.tile:hover::before{opacity:1}
+.tile svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:16px}
+.tile h3{font-size:24px;margin-bottom:8px;color:#1d1d1f}
+.tile p{margin:0;color:var(--mute);font-size:16px}
+.tile.cash{background:linear-gradient(180deg,#fbf5e8,#fff)}
+.swatches{display:flex;gap:8px;margin-top:14px}
+.swatches i{width:30px;height:30px;border-radius:50%;border:1px solid #c7c7cc}
+.swatches i.no{position:relative;background:#16110c}
+.swatches i.no::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#ff3b30;transform:rotate(45deg)}
+</style>
+<section class="band details" id="details">
+  <div class="wrap">
+    <div class="rule reveal"><span class="script">The particulars</span></div>
+    <h2 class="reveal">Everything you need to know</h2>
+    <div class="grid4">
+      <article class="tile reveal"><svg viewBox="0 0 40 40"><path d="M20 4c-6 0-11 5-11 11 0 8 11 21 11 21s11-13 11-21c0-6-5-11-11-11z"/><circle cx="20" cy="15" r="4"/></svg><h3>Location</h3><p>Acquafarina. Monday, January 11, from 6:30 to 9:30 pm.</p></article>
+      <article class="tile reveal"><svg viewBox="0 0 40 40"><path d="M14 4l6 6 6-6M14 4l-6 6 4 26h16l4-26-6-6"/><path d="M20 10v26"/></svg><h3>Dress code: all white</h3><p>Crisp whites, ivories and creams only — no black. Think champagne elegance, dazzling touches and sophisticated evening attire.</p><div class="swatches" aria-hidden="true"><i style="background:#ffffff"></i><i style="background:#fbf6ea"></i><i style="background:#f1e6cf"></i><i style="background:#e8d9b8"></i><i class="no"></i></div></article>
+      <article class="tile cash reveal"><svg viewBox="0 0 40 40"><rect x="4" y="11" width="32" height="18" rx="2"/><circle cx="20" cy="20" r="4.5"/><path d="M9 15v10M31 15v10"/></svg><h3>Bring cash</h3><p>Raffle tickets are $1 each and the 50/50 draw is cash only. All raffle proceeds go to a local food bank.</p></article>
+      <article class="tile reveal"><svg viewBox="0 0 40 40"><path d="M8 6h24v28H8z"/><path d="M13 14h14M13 20h14M13 26h8"/></svg><h3>RSVP is necessary</h3><p>Please reply by Thursday, December 31, with your meal choice, so we can finalise the food trucks and arrangements.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<style>
+.rsvp{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.rsvp h2{font-size:clamp(40px,6vw,56px);text-align:center}
+.rsvp .lead{text-align:center;color:var(--mute);margin:12px auto 34px;max-width:48ch}
+form,.done{width:min(660px,100%);padding:clamp(26px,5vw,48px);background:var(--paper);color:#1d1d1f;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.04),0 30px 70px rgba(0,0,0,.1);position:relative}
+#rsvp{background:var(--bg2)}
+form::before,.done::before{display:none;content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+.f{position:relative;margin-bottom:22px}
+.f label.lb,.f legend{display:block;font-weight:500;font-size:15px;margin-bottom:8px;color:#1d1d1f}
+.f legend{padding:0}
+fieldset{border:0;margin:0;padding:0}
+.in{width:100%;min-height:50px;padding:12px 14px;font-size:16px;color:#1d1d1f;background:rgba(255,255,255,.65);border:1px solid #d2d2d7;border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.in:focus{outline:none;border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.18)}
+.in.bad{border-color:#9b2b1d}
+textarea.in{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice label{position:relative;display:block;cursor:pointer}
+.choice input,.menu input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:grid;place-items:center;gap:2px;min-height:86px;padding:12px;text-align:center;border:1px solid #d2d2d7;border-radius:16px;background:#fff;transition:all .25s}
+.choice span em{font:600 20px/1.15 var(--sd);color:#1d1d1f}
+.choice span small{font-size:13px;color:#48484a}
+.choice input:checked+span{background:#1d1d1f;border-color:#1d1d1f;box-shadow:0 10px 24px rgba(45,33,18,.3)}
+.choice input:checked+span em{color:#fff}.choice input:checked+span small{color:#d2d2d7}
+.choice input:focus-visible+span,.menu input:focus-visible+span{outline:2px solid #a47d36;outline-offset:3px}
+.when-yes{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s ease,opacity .4s}
+.when-yes>div{overflow:hidden}
+.when-yes.off{grid-template-rows:0fr;opacity:0}
+.menuhead{text-align:center;margin:6px 0 18px;padding-top:20px;border-top:1px solid #d2d2d7}
+.menuhead .script{color:#1d1d1f;font-size:24px;line-height:1.1}
+.menuhead p{margin:4px 0 0;font-size:14px;color:#48484a}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu label{position:relative;cursor:pointer;display:block}
+.menu span{display:block;height:100%;padding:12px 14px 12px 40px;border:1px solid #d2d2d7;border-radius:14px;background:#fff;transition:all .2s;position:relative}
+.menu span::before{content:"";position:absolute;left:14px;top:15px;width:16px;height:16px;border-radius:50%;border:1.5px solid #86868b;background:#fff}
+.menu b{display:block;font-weight:500;font-size:16px;color:#1d1d1f;line-height:1.3}
+.menu small{display:block;font-size:13px;color:#48484a;line-height:1.4;margin-top:3px}
+.menu i{font-style:normal;font-size:12px;color:#3f6b3a;border:1px solid #9cbf93;border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.menu input:checked+span{border-color:#1d1d1f;background:#fff;box-shadow:0 0 0 1px #1d1d1f}
+.menu input:checked+span::before{background:#1d1d1f;box-shadow:inset 0 0 0 3px #fff}
+.err{color:#9b2b1d;font-size:14px;min-height:1.2em;margin:4px 0 0}
+form .btn{width:100%}
+.note{font-size:13px;color:#48484a;text-align:center;margin:14px 0 0}
+.done{text-align:center}
+.done .script{font-size:40px;color:#1d1d1f;line-height:1.1;letter-spacing:-.03em}
+.done h3{font-size:30px;margin:6px 0 10px}
+.done p{color:#3a3a3c;margin:0 auto 14px;max-width:42ch}
+.order{display:inline-block;text-align:left;margin:0 auto 20px;padding:14px 20px;border-radius:16px;background:#f5f5f7;font-size:15px;color:#1d1d1f}
+.order div{display:flex;gap:10px}.order dt{width:4.2em;color:#48484a}.order dd{margin:0;font-weight:500}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.done .btn.ghost{color:#1d1d1f;border-color:#1d1d1f}
+.clink{width:150px;height:110px;margin:0 auto 8px;display:block}
+.clink .l{transform-origin:60px 100px;animation:cl 1.4s cubic-bezier(.4,0,.2,1) both}
+.clink .r{transform-origin:90px 100px;animation:cr 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes cl{0%{transform:rotate(-28deg) translateX(-20px)}60%{transform:rotate(8deg)}100%{transform:rotate(4deg)}}
+@keyframes cr{0%{transform:rotate(28deg) translateX(20px)}60%{transform:rotate(-8deg)}100%{transform:rotate(-4deg)}}
+@media(max-width:600px){.two,.menu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rsvp">
+  <div class="wrap rsvp">
+    <div class="rule reveal"><span class="script">Répondez s'il vous plaît</span></div>
+    <h2 class="reveal">Will you raise a glass with us?</h2>
+    <p class="lead reveal">RSVP is necessary — kindly reply by Thursday, December 31, so we can finalise arrangements. You can come back and change your reply until then.</p>
+
+    <form id="form" class="reveal" novalidate>
+      <div class="two">
+        <div class="f"><label class="lb" for="name">Your full name</label><input class="in" id="name" autocomplete="name" maxlength="80"></div>
+        <div class="f"><label class="lb" for="team">Your store / location</label><input class="in" id="team" maxlength="60" placeholder="Where you work"></div>
+      </div>
+      <fieldset class="f"><legend>Your reply</legend>
+        <div class="choice">
+          <label><input type="radio" name="att" value="yes"><span><em>Joyfully accepts</em><small>I'll be there in white</small></span></label>
+          <label><input type="radio" name="att" value="no"><span><em>Regretfully declines</em><small>I'll toast from afar</small></span></label>
+        </div>
+        <p class="err" id="attErr" role="alert"></p>
+      </fieldset>
+      <div class="when-yes off" id="yesOnly"><div>
+        <div class="menuhead"><span class="script">Choose your meal</span><p>From the Red Truck food truck menu — one main, one side and one drink.</p></div>
+        <fieldset class="f"><legend>Main</legend><div class="menu" id="mMain"></div><p class="err" id="eMain" role="alert"></p></fieldset>
+        <fieldset class="f"><legend>Side</legend><div class="menu" id="mSide"></div><p class="err" id="eSide" role="alert"></p></fieldset>
+        <fieldset class="f"><legend>Drink</legend><div class="menu" id="mDrink"></div><p class="err" id="eDrink" role="alert"></p></fieldset>
+        <div class="f"><label class="lb" for="song">A song request for the DJ (optional)</label><input class="in" id="song" maxlength="100" placeholder="Artist — song title"></div>
+      </div></div>
+      <div class="f"><label class="lb" for="msg">A note for the organisers (optional)</label><textarea class="in" id="msg" maxlength="400" placeholder="Anything we should know"></textarea></div>
+      <button class="btn" type="submit" id="send">Send my RSVP</button>
+      <p class="note" id="saveNote">Your reply and meal choice go to the party organisers only.</p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <svg class="clink" viewBox="0 0 150 110" aria-hidden="true"><g fill="none" stroke="#a47d36" stroke-width="1.6" stroke-linecap="round"><g class="l"><path d="M36 30h44c0 14-10 22-22 22S36 44 36 30z" fill="rgba(214,178,106,.35)"/><path d="M58 52v40M46 100h24"/></g><g class="r"><path d="M70 30h44c0 14-10 22-22 22S70 44 70 30z" fill="rgba(214,178,106,.35)"/><path d="M92 52v40M80 100h24"/></g><path d="M75 8v8M64 12l4 6M86 12l-4 6" stroke="#c9a55e"/></g></svg>
+      <span class="script" id="doneScript">Cheers!</span>
+      <h3 id="doneTitle">We'll see you there</h3>
+      <p id="doneText"></p>
+      <dl class="order" id="order"></dl>
+      <div class="row">
+        <a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <button class="btn ghost" id="edit" type="button">Change my RSVP</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORGANISER VIEW (owner / editors only) ============ -->
+<style>
+.org{background:#fff;border-top:1px solid var(--line)}
+.org .kpis div,.org .tallies section,.org .tablewrap{background:#f5f5f7}
+.org h2{font-size:clamp(32px,4.6vw,44px)}
+.org .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.org .top p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.kpis div{flex:1 1 140px;background:#fff;border-radius:18px;padding:16px 18px}
+.kpis b{display:block;font:600 34px/1 var(--sd);color:#1d1d1f}
+.kpis span{font-size:14px;color:var(--mute)}
+.tallies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-bottom:28px}
+.tallies section{background:#fff;border-radius:18px;padding:16px 18px}
+.tallies h3{font-size:20px;color:#1d1d1f;margin-bottom:8px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 2.4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.trow .bar{grid-column:1/-1;height:4px;border-radius:4px;background:#e8e8ed;overflow:hidden}
+.trow .bar i{display:block;height:100%;background:var(--gold)}
+.trow b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;background:#fff;border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e8e8ed;vertical-align:top}
+th{font-weight:600;color:#1d1d1f;background:#fafafc;white-space:nowrap}
+td.no{color:#d70015}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools .btn{min-height:44px;padding:0 20px;font-size:15px}
+.empty{color:var(--mute);padding:18px 12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band org" id="organiser" hidden>
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Organiser view</h2><p>Only you and the page's editors can see this section and every guest's choices.</p></div>
+      <div class="tools"><button class="btn ghost" id="copyCsv" type="button">Copy as spreadsheet</button></div>
+    </div>
+    <div class="kpis">
+      <div><b id="kYes">0</b><span>attending</span></div>
+      <div><b id="kNo">0</b><span>declined</span></div>
+      <div><b id="kTot">0</b><span>replies in total</span></div>
+    </div>
+    <div class="tallies" id="tallies"></div>
+    <div class="tablewrap"><table class="stack"><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Side</th><th>Drink</th><th>Song</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{text-align:center;padding:60px 18px 70px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.mono{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font:600 20px var(--sd);letter-spacing:-.02em;color:var(--gold);background:radial-gradient(circle at 35% 30%,#fff,#f3ead8);box-shadow:0 0 0 1px rgba(154,122,69,.5),0 0 0 6px #fff,0 0 0 7px rgba(154,122,69,.25),0 10px 30px rgba(154,122,69,.2)}
+footer .script{font-size:clamp(28px,4vw,40px);display:block;margin-bottom:8px;letter-spacing:-.03em}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#1d1d1f;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-size:15px;z-index:80}
+</style>
+<footer>
+  <div class="mono" aria-hidden="true">PS</div>
+  <span class="script foil">Let's make it one to remember</span>
+  We can't wait to raise a glass and celebrate our amazing team together.
+</footer>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const film = $('film'), gate = $('gate'), soundBtn = $('sound');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PARTY = new Date(2027, 0, 11, 18, 30, 0);
+
+/* ---- menu (Red Truck food truck) ---- */
+const MENU = {
+  main: [
+    ['Hamburger','Alberta chuck beef patty, Red Truck burger sauce, lettuce, tomato, red onion'],
+    ['Cheeseburger','The classic burger with melted cheddar'],
+    ['Bacon cheeseburger','The classic burger with melted cheddar and smoked bacon'],
+    ['Vegetarian burger','Plant-based patty on a brioche bun, burger sauce, lettuce, tomato, red onion','Vegetarian'],
+    ['Plain dog','Nathan’s all-beef hot dog on a locally baked bun'],
+    ['Red Truck dog','Nathan’s all-beef dog, caramelized onions, melted Swiss, house mustard'],
+    ['Smoked brisket sandwich','8-hour smoked brisket on toasted sourdough, pickles, BBQ sauce, mayo'],
+    ['Smoked chicken sandwich','Smoked chicken on toasted sourdough, pickles, BBQ sauce, mayo']
+  ],
+  side: [
+    ['Fries','Golden fries with salt and pepper'],
+    ['Garlic fries','Tossed with olive oil, chopped garlic and parsley'],
+    ['No side','Skip the side']
+  ],
+  drink: [
+    ['Red Truck water','Still water'],
+    ['Assorted pop','Soft drink'],
+    ['San Pellegrino','Sparkling water']
+  ]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function menuHTML(group){ return MENU[group].map(([n,d,tag],i) => `<label><input type="radio" name="${group}" value="${esc(n)}" id="${group}${i}"><span><b>${esc(n)}${tag ? `<i>${tag}</i>` : ''}</b><small>${esc(d)}</small></span></label>`).join(''); }
+$('mMain').innerHTML = menuHTML('main'); $('mSide').innerHTML = menuHTML('side'); $('mDrink').innerHTML = menuHTML('drink');
+
+/* ---- envelope ---- */
+let opened = false;
+function openInvite(){
+  if (opened) return; opened = true;
+  setTimeout(() => document.body.classList.add('ready'), reduce ? 0 : 1500);
+  gate.classList.add('open');
+  document.body.classList.remove('locked');
+  try { film.currentTime = 0; film.muted = false; film.volume = .7; } catch(e){}
+  film.play().catch(() => { film.muted = true; film.play().catch(()=>{}); syncSound(); });
+  syncSound();
+  setTimeout(() => burst(innerWidth/2, innerHeight*.45, 140), reduce ? 0 : 1300);
+  setTimeout(() => gate.remove(), 2600);
+}
+$('openEnv').addEventListener('click', openInvite);
+addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInvite(); } });
+$('openEnv').focus();
+function syncSound(){ soundBtn.textContent = film.muted ? '♪' : '❚❚'; soundBtn.setAttribute('aria-label', film.muted ? 'Turn sound on' : 'Mute sound'); soundBtn.style.opacity = film.muted ? .7 : 1; }
+soundBtn.addEventListener('click', () => { film.muted = !film.muted; film.play().catch(()=>{}); syncSound(); });
+
+/* ---- countdown ---- */
+const pad = n => String(n).padStart(2, '0');
+function tick(){
+  let ms = Math.max(0, PARTY - new Date());
+  const d = Math.floor(ms/864e5); ms -= d*864e5;
+  const h = Math.floor(ms/36e5); ms -= h*36e5;
+  const m = Math.floor(ms/6e4); const s = Math.floor((ms - m*6e4)/1e3);
+  $('cd-d').textContent = pad(d); $('cd-h').textContent = pad(h); $('cd-m').textContent = pad(m); $('cd-s').textContent = pad(s);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---- rising champagne bubbles + gold dust ---- */
+const fz = $('fizz'), fx = fz.getContext('2d');
+let bubbles = [];
+function sizeFizz(){ const r = devicePixelRatio || 1; fz.width = fz.clientWidth*r; fz.height = fz.clientHeight*r; fx.setTransform(r,0,0,r,0,0); }
+const fizzRO = new ResizeObserver(sizeFizz); fizzRO.observe(fz);
+function spawn(y){ const W = fz.clientWidth, H = fz.clientHeight, dust = Math.random() < .35;
+  return { x: Math.random()*W, y: y ?? H + 10, r: dust ? Math.random()*1.4+.4 : Math.random()*3.2+1, v: dust ? Math.random()*.25+.05 : Math.random()*.9+.35, w: Math.random()*6.28, dust, a: Math.random()*.5+.3 }; }
+for (let i = 0; i < 90; i++) bubbles.push(spawn(Math.random()*innerHeight));
+function fizzLoop(){
+  const W = fz.clientWidth, H = fz.clientHeight; fx.clearRect(0,0,W,H);
+  for (const b of bubbles){
+    b.y -= b.v; b.w += .03; b.x += Math.sin(b.w)*(b.dust ? .2 : .35);
+    if (b.y < -10) Object.assign(b, spawn());
+    fx.beginPath(); fx.arc(b.x, b.y, b.r, 0, 6.283);
+    if (b.dust){ fx.fillStyle = `rgba(246,224,160,${b.a*(.6+.4*Math.sin(b.w*3))})`; fx.fill(); }
+    else { fx.strokeStyle = `rgba(255,240,205,${b.a})`; fx.lineWidth = .8; fx.stroke();
+      fx.beginPath(); fx.arc(b.x - b.r*.35, b.y - b.r*.35, b.r*.3, 0, 6.283); fx.fillStyle = `rgba(255,255,255,${b.a})`; fx.fill(); }
+  }
+  requestAnimationFrame(fizzLoop);
+}
+if (!reduce) fizzLoop();
+
+/* ---- gold confetti burst ---- */
+const cf = $('confetti'), cx = cf.getContext('2d'); let bits = [], running = false;
+function sizeCf(){ const r = devicePixelRatio || 1; cf.width = innerWidth*r; cf.height = innerHeight*r; cx.setTransform(r,0,0,r,0,0); }
+sizeCf(); addEventListener('resize', sizeCf);
+const golds = ['#f4e2ad','#d6b26a','#1d1d1f','#fff6dc','#ffffff'];
+function burst(x, y, n){
+  if (reduce) return;
+  for (let i = 0; i < n; i++){ const a = Math.random()*6.283, s = Math.random()*9+3;
+    bits.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s - 6, rot: Math.random()*6, vr: (Math.random()-.5)*.4, w: Math.random()*7+4, h: Math.random()*4+2, c: golds[i % golds.length], life: 0 }); }
+  if (!running){ running = true; requestAnimationFrame(cfLoop); }
+}
+function cfLoop(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits = bits.filter(b => b.life < 200 && b.y < innerHeight + 40);
+  for (const b of bits){ b.life++; b.vy += .22; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.rot); cx.scale(1, Math.cos(b.life*.15));
+    cx.globalAlpha = Math.max(0, 1 - b.life/200); cx.fillStyle = b.c; cx.fillRect(-b.w/2, -b.h/2, b.w, b.h); cx.restore(); }
+  if (bits.length) requestAnimationFrame(cfLoop); else { running = false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* ---- card sheen + parallax ---- */
+document.querySelectorAll('.tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+const sbg = $('sbg');
+function parallax(){ const r = sbg.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight){ const k = (r.top + r.height/2 - innerHeight/2) / innerHeight; sbg.style.transform = `translateY(${k * -12}%)`; } }
+if (!reduce){ addEventListener('scroll', parallax, { passive: true }); parallax(); }
+
+/* ---- scroll reveals ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---- form ---- */
+const form = $('form'), yesOnly = $('yesOnly');
+function syncAtt(){ const v = form.att.value; yesOnly.classList.toggle('off', v !== 'yes'); yesOnly.inert = v !== 'yes'; $('attErr').textContent = ''; }
+form.addEventListener('change', e => { if (e.target.name === 'att') syncAtt(); if (['main','side','drink'].includes(e.target.name)) $('e' + e.target.name[0].toUpperCase() + e.target.name.slice(1)).textContent = ''; });
+syncAtt();
+
+function readForm(){
+  const yes = form.att.value === 'yes';
+  return { name: $('name').value.trim(), team: $('team').value.trim(), att: form.att.value,
+    main: yes ? form.main.value : '', side: yes ? form.side.value : '', drink: yes ? form.drink.value : '',
+    song: yes ? $('song').value.trim() : '', msg: $('msg').value.trim(), at: Date.now() };
+}
+function fillForm(r){
+  $('name').value = r.name || ''; $('team').value = r.team || '';
+  form.querySelectorAll('input[name=att]').forEach(i => i.checked = i.value === r.att);
+  ['main','side','drink'].forEach(g => form.querySelectorAll(`input[name=${g}]`).forEach(i => i.checked = i.value === r[g]));
+  $('song').value = r.song || ''; $('msg').value = r.msg || ''; syncAtt();
+}
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Blanc de Blancs — Per Se Group Staff Party') +
+  '&dates=20270111T183000/20270111T213000&ctz=America/Vancouver&details=' + encodeURIComponent('Dress code: all white — whites, ivories and creams. Bring cash for the $1 charity raffle and the 50/50 draw.') + '&location=' + encodeURIComponent('Acquafarina');
+function showDone(r){
+  const yes = r.att === 'yes';
+  $('doneScript').textContent = yes ? 'Cheers!' : 'You’ll be missed';
+  $('doneTitle').textContent = yes ? `See you there, ${(r.name || '').split(' ')[0]}` : 'Thank you for letting us know';
+  $('doneText').textContent = yes ? 'Monday, January 11 · 6:30 pm at Acquafarina. Dress in your most glamorous white, and bring cash for the raffle and 50/50 draw.' : 'We’ll raise a glass in your honour. If plans change, you can update your RSVP until December 31.';
+  const o = $('order'); o.textContent = ''; o.hidden = !yes;
+  if (yes) [['Main', r.main], ['Side', r.side], ['Drink', r.drink]].forEach(([k,v]) => { const d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd'); t.textContent = k; dd.textContent = v || '—'; d.append(t, dd); o.appendChild(d); });
+  $('cal').hidden = !yes;
+  form.hidden = true; $('done').hidden = false;
+}
+$('edit').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; form.classList.add('in'); $('name').focus(); });
+function toast(t){ const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+
+/* ---- organiser view ---- */
+let allRows = [];
+function renderOrg(list){
+  allRows = list.slice().sort((a,b) => (a.name || '').localeCompare(b.name || ''));
+  const yes = allRows.filter(r => r.att === 'yes');
+  $('kYes').textContent = yes.length; $('kNo').textContent = allRows.length - yes.length; $('kTot').textContent = allRows.length;
+  const tal = $('tallies'); tal.textContent = '';
+  [['main','Mains'],['side','Sides'],['drink','Drinks']].forEach(([g,label]) => {
+    const sec = document.createElement('section'); const h = document.createElement('h3'); h.textContent = label; sec.appendChild(h);
+    const counts = MENU[g].map(([n]) => [n, yes.filter(r => r[g] === n).length]);
+    const max = Math.max(1, ...counts.map(c => c[1]));
+    counts.forEach(([n,c]) => { const row = document.createElement('div'); row.className = 'trow';
+      const s = document.createElement('span'); s.textContent = n; const b = document.createElement('b'); b.textContent = c;
+      const bar = document.createElement('div'); bar.className = 'bar'; const i = document.createElement('i'); i.style.width = (c/max*100) + '%'; bar.appendChild(i);
+      row.append(s, b, bar); sec.appendChild(row); });
+    tal.appendChild(sec);
+  });
+  const tb = $('rows'); tb.textContent = '';
+  if (!allRows.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'empty'; td.textContent = 'No RSVPs yet — replies will appear here as they arrive.'; tr.appendChild(td); tb.appendChild(tr); return; }
+  const heads = ['Name','Store','Reply','Main','Side','Drink','Song','Note'];
+  allRows.forEach(r => { const tr = document.createElement('tr');
+    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.drink, r.song, r.msg].forEach((v,i) => { const td = document.createElement('td'); td.textContent = v || ''; td.dataset.l = heads[i]; if (i === 2 && r.att !== 'yes') td.className = 'no'; tr.appendChild(td); });
+    tb.appendChild(tr); });
+}
+$('copyCsv').addEventListener('click', async () => {
+  const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+  const lines = [['Name','Store','Reply','Main','Side','Drink','Song','Note'].map(q).join(',')].concat(allRows.map(r => [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.drink, r.song, r.msg].map(q).join(',')));
+  try { await navigator.clipboard.writeText(lines.join('\n')); toast('Copied — paste into a spreadsheet'); } catch(e){ toast('Copy was blocked by the browser'); }
+});
+
+/* ---- storage: shared db, with on-device fallback ---- */
+let myRef = null, mine = null, srvId = null;
+const SERVER = !(window.claude && typeof window.claude.use === 'function');
+const IDK = 'bdb-rsvp-id';
+const API = document.documentElement.dataset.api || 'rsvp.php';
+const LS = 'bdb-rsvp-v1';
+function lsGet(){ try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e){ return null; } }
+function lsSet(v){ try { localStorage.setItem(LS, JSON.stringify(v)); } catch(e){} }
+const local = lsGet(); if (local){ mine = local; fillForm(local); showDone(local); }
+function offline(){ $('saveNote').textContent = 'The RSVP list isn’t reachable here, so your reply is only saved on this device.'; }
+const loadTimer = SERVER ? 0 : setTimeout(() => { if (!myRef) offline(); }, 10000);
+
+if (SERVER){
+  try { srvId = localStorage.getItem(IDK); } catch(e){}
+  if (srvId) fetch(API + '?id=' + encodeURIComponent(srvId)).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok && j.rsvp){ mine = j.rsvp; fillForm(mine); showDone(mine); lsSet(mine); } }).catch(() => {});
+}
+
+if (!SERVER) (async () => {
+  try {
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) throw new Error('unavailable');
+    const id = await user.id(); if (!id) throw new Error('no id');
+    myRef = db.doc('rsvps/' + id); clearTimeout(loadTimer);
+    try { const me = await user.me(); if (me && me.name && !$('name').value) $('name').value = me.name; } catch(e){}
+    const snap = await myRef.get();
+    if (snap.exists){ mine = { ...snap.data() }; fillForm(mine); showDone(mine); lsSet(mine); }
+    let canSee = false; try { canSee = !!(await user.canEdit()); } catch(e){}
+    if (canSee){
+      $('organiser').hidden = false; renderOrg([]);
+      db.collection('rsvps').onSnapshot(qs => renderOrg(qs.docs.map(x => x.data())), () => { $('rows').innerHTML = '<tr><td colspan="8" class="empty">The RSVP list couldn’t load just now.</td></tr>'; });
+    }
+  } catch(e){ clearTimeout(loadTimer); myRef = null; offline(); }
+})();
+
+let sending = false;
+form.addEventListener('submit', async e => {
+  e.preventDefault(); if (sending) return;
+  const r = readForm(); let bad = null;
+  $('name').classList.toggle('bad', !r.name); if (!r.name) bad = bad || $('name');
+  if (!r.att){ $('attErr').textContent = 'Please choose accept or decline.'; bad = bad || $('attErr'); }
+  if (r.att === 'yes'){
+    if (!r.main){ $('eMain').textContent = 'Please choose a main.'; bad = bad || $('mMain'); }
+    if (!r.side){ $('eSide').textContent = 'Please choose a side (or No side).'; bad = bad || $('mSide'); }
+    if (!r.drink){ $('eDrink').textContent = 'Please choose a drink.'; bad = bad || $('mDrink'); }
+  }
+  if (bad){ bad.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); if (bad.focus) bad.focus({ preventScroll: true }); return; }
+  sending = true; const btn = $('send'); btn.textContent = 'Sealing your RSVP…';
+  try {
+    if (SERVER){
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...r, id: srvId }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error(j.error || 'save failed');
+      srvId = j.id; try { localStorage.setItem(IDK, srvId); } catch(e){}
+    } else if (myRef) await myRef.set(r);
+    mine = r; lsSet(r); showDone(r);
+    $('done').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (r.att === 'yes') setTimeout(() => burst(innerWidth/2, innerHeight*.4, 180), 300);
+  } catch(err){
+    $('attErr').textContent = 'Your RSVP couldn’t be saved — please try again in a moment.';
+  } finally { sending = false; btn.textContent = 'Send my RSVP'; }
+});
+}
+</script>
+</body>
+</html>
