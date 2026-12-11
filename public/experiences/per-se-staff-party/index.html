@@ -63,6 +63,11 @@ body.ready .inv>*:nth-child(3){transition-delay:.35s}
 .rs h2{font-size:clamp(32px,3.6vw,44px)}
 .rs .lead{color:var(--mute);margin:8px 0 24px;font-size:16px}
 .dress{margin:0;color:var(--mute);font-size:15px}
+.cashnote{display:flex;gap:14px;align-items:center;text-align:left;margin:0 0 18px;padding:14px 18px;border-radius:18px;background:linear-gradient(120deg,rgba(232,207,174,.26),rgba(232,207,174,.07));box-shadow:inset 0 0 0 1px rgba(232,207,174,.45),0 10px 30px rgba(0,0,0,.2)}
+.cashnote svg{flex:none;width:34px;height:34px;stroke:var(--bronze2);fill:none;stroke-width:1.3}
+.cashnote p{margin:0;font-size:15px;line-height:1.45;color:var(--mute)}.cashnote b{color:var(--ink);font-weight:600}
+.cashnote.sm{margin:4px 0 16px;padding:12px 16px}.cashnote.sm svg{width:28px;height:28px}
+@media(max-width:900px){.info .cashnote{max-width:540px;margin-inline:auto}}
 .dress a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze2);padding-bottom:1px}.dress a:hover{border-color:var(--ink)}
 @media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr);text-align:center}.info{position:static}.info .when,.info .count{justify-content:center;margin-inline:auto}.rs{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:28px;text-align:left}.rs h2,.rs .lead{text-align:center}}
 .inv h1{font-size:clamp(48px,6.6vw,88px);padding-bottom:.06em}
@@ -101,7 +106,8 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
       <div class="count" aria-label="Countdown to the party">
         <div><b id="cd-d">00</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>mins</span></div><div><b id="cd-s">00</b><span>secs</span></div>
       </div>
-      <p class="dress"><a href="#dress">Dress code: all white — see the look</a> · Bring cash for the raffle &amp; 50/50</p>
+      <div class="cashnote"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="18" rx="2"/><circle cx="20" cy="20" r="4.5"/><path d="M9 15v10M31 15v10"/></svg><p><b>Bring cash</b> for the charity raffle ($1 tickets, all proceeds to a local food bank) and the 50/50 draw. Cash only.</p></div>
+      <p class="dress"><a href="#dress">Dress code: all white — see the look</a></p>
     </div>
     <div class="rs" id="rsvp">
       <h2>Kindly reply</h2>
@@ -117,11 +123,11 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
         <p class="err" id="attErr" role="alert"></p>
       </fieldset>
       <div class="when-yes off" id="yesOnly"><div>
-        <div class="menuhead"><h3>Choose your meal</h3><p>From the Red Truck food truck menu — one main and one side.</p></div>
+        <div class="menuhead"><h3>Choose your meal</h3><p>From the Red Truck food truck menu — choose one main.</p></div>
         <fieldset class="f"><legend>Main</legend><div class="menu" id="mMain"></div><p class="err" id="eMain" role="alert"></p></fieldset>
-        <fieldset class="f"><legend>Side</legend><div class="menu" id="mSide"></div><p class="err" id="eSide" role="alert"></p></fieldset>
       </div></div>
       <div class="f"><label class="lb" for="msg">A note for the organisers (optional)</label><textarea class="fld" id="msg" maxlength="400" placeholder="Anything we should know"></textarea></div>
+      <div class="cashnote sm"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="18" rx="2"/><circle cx="20" cy="20" r="4.5"/><path d="M9 15v10M31 15v10"/></svg><p><b>Remember to bring cash</b> on the night for the $1 raffle and the 50/50 draw.</p></div>
       <button class="btn" type="submit" id="send">Send my RSVP</button>
       <p class="note" id="saveNote">Your reply and meal choice go to the party organisers only.</p>
     </form>
@@ -131,6 +137,7 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
       <h3 class="crystal" id="doneTitle">We'll see you there</h3>
       <p id="doneText"></p>
       <dl class="order" id="order"></dl>
+      <div class="cashnote sm" id="doneCash"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="32" height="18" rx="2"/><circle cx="20" cy="20" r="4.5"/><path d="M9 15v10M31 15v10"/></svg><p><b>Don't forget cash</b> for the $1 charity raffle and the 50/50 draw.</p></div>
       <div class="row">
         <a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
         <button class="btn ghost" id="edit" type="button">Change my RSVP</button>
@@ -386,7 +393,7 @@ td.no{color:#ffab9e}
       <div><b id="kTot">0</b><span>replies in total</span></div>
     </div>
     <div class="tallies" id="tallies"></div>
-    <div class="tablewrap"><table class="stack"><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Side</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tablewrap"><table class="stack"><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </section>
 
@@ -425,13 +432,12 @@ const MENU = {
     ['Red Truck dog','Nathan’s all-beef dog, caramelized onions, melted Swiss, house mustard'],
     ['Smoked brisket sandwich','8-hour smoked brisket on toasted sourdough, pickles, BBQ sauce, mayo'],
     ['Smoked chicken sandwich','Smoked chicken on toasted sourdough, pickles, BBQ sauce, mayo']
-  ],
-  side: [['Fries','Golden fries with salt and pepper'],['Garlic fries','Tossed with olive oil, chopped garlic and parsley'],['No side','Skip the side']]
+  ]
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function menuHTML(group){ return MENU[group].map(([n,d,tag],i) => `<label><input type="radio" name="${group}" value="${esc(n)}" id="${group}${i}"><span><b>${esc(n)}${tag ? `<i>${tag}</i>` : ''}</b><small>${esc(d)}</small></span></label>`).join(''); }
 $('stores').innerHTML = STORES.map((n,i) => `<label><input type="radio" name="team" value="${esc(n)}" id="st${i}"><span>${esc(n)}</span></label>`).join('');
-$('mMain').innerHTML = menuHTML('main'); $('mSide').innerHTML = menuHTML('side');
+$('mMain').innerHTML = menuHTML('main');
 
 /* ---- film starts muted on load; the button turns sound on ---- */
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
@@ -484,18 +490,18 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* ---- form ---- */
 const form = $('form'), yesOnly = $('yesOnly');
 function syncAtt(){ const v = form.att.value; yesOnly.classList.toggle('off', v !== 'yes'); yesOnly.inert = v !== 'yes'; $('attErr').textContent = ''; }
-form.addEventListener('change', e => { if (e.target.name === 'att') syncAtt(); if (e.target.name === 'team') $('eTeam').textContent = ''; if (['main','side'].includes(e.target.name)) $('e' + e.target.name[0].toUpperCase() + e.target.name.slice(1)).textContent = ''; });
+form.addEventListener('change', e => { if (e.target.name === 'att') syncAtt(); if (e.target.name === 'team') $('eTeam').textContent = ''; if (e.target.name === 'main') $('eMain').textContent = ''; });
 syncAtt();
 function readForm(){
   const yes = form.att.value === 'yes';
   return { name: $('name').value.trim(), team: form.team.value, att: form.att.value,
-    main: yes ? form.main.value : '', side: yes ? form.side.value : '',
+    main: yes ? form.main.value : '',
     msg: $('msg').value.trim(), at: Date.now() };
 }
 function fillForm(r){
   $('name').value = r.name || ''; form.querySelectorAll('input[name=team]').forEach(i => i.checked = i.value === r.team);
   form.querySelectorAll('input[name=att]').forEach(i => i.checked = i.value === r.att);
-  ['main','side'].forEach(g => form.querySelectorAll(`input[name=${g}]`).forEach(i => i.checked = i.value === r[g]));
+  ['main'].forEach(g => form.querySelectorAll(`input[name=${g}]`).forEach(i => i.checked = i.value === r[g]));
   $('msg').value = r.msg || ''; syncAtt();
 }
 $('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Blanc de Blancs — Per Se Group Staff Party') +
@@ -504,10 +510,10 @@ function showDone(r){
   const yes = r.att === 'yes';
   $('doneScript').textContent = yes ? 'Cheers!' : 'You’ll be missed';
   $('doneTitle').textContent = yes ? `See you there, ${(r.name || '').split(' ')[0]}` : 'Thank you for letting us know';
-  $('doneText').textContent = yes ? 'Monday, January 11 · 6:30 pm at Acquafarina. Dress in your most glamorous white, and bring cash for the raffle and 50/50 draw.' : 'We’ll raise a glass in your honour. If plans change, you can update your RSVP until December 31.';
+  $('doneText').textContent = yes ? 'Monday, January 11 · 6:30 pm at Acquafarina. Dress in your most glamorous white.' : 'We’ll raise a glass in your honour. If plans change, you can update your RSVP until December 31.';
   const o = $('order'); o.textContent = ''; o.hidden = !yes;
-  if (yes) [['Main', r.main], ['Side', r.side]].forEach(([k,v]) => { const d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd'); t.textContent = k; dd.textContent = v || '—'; d.append(t, dd); o.appendChild(d); });
-  $('cal').hidden = !yes;
+  if (yes) [['Main', r.main]].forEach(([k,v]) => { const d = document.createElement('div'), t = document.createElement('dt'), dd = document.createElement('dd'); t.textContent = k; dd.textContent = v || '—'; d.append(t, dd); o.appendChild(d); });
+  $('cal').hidden = !yes; $('doneCash').hidden = !yes;
   form.hidden = true; $('done').hidden = false;
 }
 $('edit').addEventListener('click', () => { $('done').hidden = true; form.hidden = false; form.classList.add('in'); $('name').focus(); });
@@ -520,7 +526,7 @@ function renderOrg(list){
   const yes = allRows.filter(r => r.att === 'yes');
   $('kYes').textContent = yes.length; $('kNo').textContent = allRows.length - yes.length; $('kTot').textContent = allRows.length;
   const tal = $('tallies'); tal.textContent = '';
-  [['team','Stores (attending)'],['main','Mains'],['side','Sides']].forEach(([g,label]) => {
+  [['team','Stores (attending)'],['main','Mains']].forEach(([g,label]) => {
     const sec = document.createElement('section'); const h = document.createElement('h3'); h.textContent = label; sec.appendChild(h);
     const counts = (g === 'team' ? STORES.map(n => [n]) : MENU[g]).map(([n]) => [n, yes.filter(r => r[g] === n).length]);
     const max = Math.max(1, ...counts.map(c => c[1]));
@@ -531,15 +537,15 @@ function renderOrg(list){
     tal.appendChild(sec);
   });
   const tb = $('rows'); tb.textContent = '';
-  if (!allRows.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'empty'; td.textContent = 'No RSVPs yet — replies will appear here as they arrive.'; tr.appendChild(td); tb.appendChild(tr); return; }
-  const heads = ['Name','Store','Reply','Main','Side','Note'];
+  if (!allRows.length){ const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.className = 'empty'; td.textContent = 'No RSVPs yet — replies will appear here as they arrive.'; tr.appendChild(td); tb.appendChild(tr); return; }
+  const heads = ['Name','Store','Reply','Main','Note'];
   allRows.forEach(r => { const tr = document.createElement('tr');
-    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.msg].forEach((v,i) => { const td = document.createElement('td'); td.textContent = v || ''; td.dataset.l = heads[i]; if (i === 2 && r.att !== 'yes') td.className = 'no'; tr.appendChild(td); });
+    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.msg].forEach((v,i) => { const td = document.createElement('td'); td.textContent = v || ''; td.dataset.l = heads[i]; if (i === 2 && r.att !== 'yes') td.className = 'no'; tr.appendChild(td); });
     tb.appendChild(tr); });
 }
 $('copyCsv').addEventListener('click', async () => {
   const q = v => '"' + String(v || '').replace(/"/g, '""') + '"';
-  const lines = [['Name','Store','Reply','Main','Side','Note'].map(q).join(',')].concat(allRows.map(r => [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.msg].map(q).join(',')));
+  const lines = [['Name','Store','Reply','Main','Note'].map(q).join(',')].concat(allRows.map(r => [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.msg].map(q).join(',')));
   try { await navigator.clipboard.writeText(lines.join('\n')); toast('Copied — paste into a spreadsheet'); } catch(e){ toast('Copy was blocked by the browser'); }
 });
 
@@ -572,7 +578,7 @@ if (!SERVER) (async () => {
     let canSee = false; try { canSee = !!(await user.canEdit()); } catch(e){}
     if (canSee){
       $('organiser').hidden = false; renderOrg([]);
-      db.collection('rsvps').onSnapshot(qs => renderOrg(qs.docs.map(x => x.data())), () => { const tb = $('rows'); tb.textContent = ''; const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'empty'; td.textContent = 'The RSVP list couldn’t load just now.'; tr.appendChild(td); tb.appendChild(tr); });
+      db.collection('rsvps').onSnapshot(qs => renderOrg(qs.docs.map(x => x.data())), () => { const tb = $('rows'); tb.textContent = ''; const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.className = 'empty'; td.textContent = 'The RSVP list couldn’t load just now.'; tr.appendChild(td); tb.appendChild(tr); });
     }
   } catch(e){ clearTimeout(loadTimer); myRef = null; offline(); }
 })();
@@ -586,7 +592,6 @@ form.addEventListener('submit', async e => {
   if (!r.att){ $('attErr').textContent = 'Please choose accept or decline.'; bad = bad || $('attErr'); }
   if (r.att === 'yes'){
     if (!r.main){ $('eMain').textContent = 'Please choose a main.'; bad = bad || $('mMain'); }
-    if (!r.side){ $('eSide').textContent = 'Please choose a side (or No side).'; bad = bad || $('mSide'); }
   }
   if (bad){ bad.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); if (bad.focus) bad.focus({ preventScroll: true }); return; }
   sending = true; const btn = $('send'); btn.textContent = 'Sending your RSVP…';

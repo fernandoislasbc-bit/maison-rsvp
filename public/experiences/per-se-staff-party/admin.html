@@ -53,7 +53,7 @@ td.no{color:#d70015}
     </div>
     <div class="kpis"><div><b id="kYes">0</b>attending</div><div><b id="kNo">0</b>declined</div><div><b id="kTot">0</b>replies in total</div></div>
     <div class="tallies" id="tallies"></div>
-    <div class="tw"><table><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Side</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Name</th><th>Store</th><th>Reply</th><th>Main</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></div>
   </div>
 </div>
 <script>
@@ -62,8 +62,7 @@ const $ = id => document.getElementById(id);
 const API = '/api/staff-party/admin';
 const MENU = {
   'Stores (attending)': ['team', ['Acquafarina','Ciclo','Social Corner Coal Harbour','Social Corner Yaletown']],
-  Mains: ['main', ['Hamburger','Cheeseburger','Bacon cheeseburger','Vegetarian burger','Plain dog','Red Truck dog','Smoked brisket sandwich','Smoked chicken sandwich']],
-  Sides: ['side', ['Fries','Garlic fries','No side']]
+  Mains: ['main', ['Hamburger','Cheeseburger','Bacon cheeseburger','Vegetarian burger','Plain dog','Red Truck dog','Smoked brisket sandwich','Smoked chicken sandwich']]
 };
 let pw = '';
 try { pw = sessionStorage.getItem('bdb-admin') || ''; } catch(e){}
@@ -82,9 +81,9 @@ function render(rows){
     tal.appendChild(sec);
   });
   const tb = $('rows'); tb.textContent = '';
-  if (!rows.length){ const tr = el('tr'); const td = el('td', 'No RSVPs yet.', 'note'); td.colSpan = 6; tr.appendChild(td); tb.appendChild(tr); return; }
+  if (!rows.length){ const tr = el('tr'); const td = el('td', 'No RSVPs yet.', 'note'); td.colSpan = 5; tr.appendChild(td); tb.appendChild(tr); return; }
   rows.forEach(r => { const tr = el('tr');
-    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.msg].forEach((v, i) => tr.appendChild(el('td', v || '', i === 2 && r.att !== 'yes' ? 'no' : '')));
+    [r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.msg].forEach((v, i) => tr.appendChild(el('td', v || '', i === 2 && r.att !== 'yes' ? 'no' : '')));
     tb.appendChild(tr); });
 }
 

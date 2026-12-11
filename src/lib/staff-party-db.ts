@@ -15,7 +15,6 @@ export const STAFF_STORES = ['Acquafarina', 'Ciclo', 'Social Corner Coal Harbour
 
 export const STAFF_MENU = {
   main: ['Hamburger', 'Cheeseburger', 'Bacon cheeseburger', 'Vegetarian burger', 'Plain dog', 'Red Truck dog', 'Smoked brisket sandwich', 'Smoked chicken sandwich'],
-  side: ['Fries', 'Garlic fries', 'No side'],
 } as const;
 
 export type StaffRsvp = {
@@ -23,7 +22,7 @@ export type StaffRsvp = {
   team: string;
   att: 'yes' | 'no';
   main: string;
-  side: string;
+  side?: string;  // older replies only; no longer asked
   drink?: string; // older replies only; no longer asked
   song?: string;  // older replies only; no longer asked
   msg: string;

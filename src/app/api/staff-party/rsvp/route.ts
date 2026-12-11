@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { STAFF_MENU, STAFF_STORES, getRsvp, saveRsvp, type StaffRsvp } from '@/lib/staff-party-db';
 
 /* GET ?id=…  → the guest's own reply (the id is an unguessable token kept on their device)
-   POST {id?, name, team (one of the four stores), att, main, side, msg} → saves the reply, returns {ok, id} */
+   POST {id?, name, team (one of the four stores), att, main, msg} → saves the reply, returns {ok, id} */
 
 const hits = new Map<string, { n: number; t: number }>();
 // Generous on purpose: whole stores may reply from one shared Wi-Fi (one IP).
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     name: clean(b.name, 80),
     team: (STAFF_STORES as readonly string[]).includes(String(b.team ?? '')) ? String(b.team) : '',
     att: att ?? 'no',
-    main: '', side: '',
+    main: '',
     msg: clean(b.msg, 400),
     at: Date.now(),
   };
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   if (!r.team) return NextResponse.json({ ok: false, error: 'Please choose your store.' }, { status: 422 });
   if (!att) return NextResponse.json({ ok: false, error: 'Please choose accept or decline.' }, { status: 422 });
   if (att === 'yes') {
-    for (const g of ['main', 'side'] as const) {
+    for (const g of ['main'] as const) {
       const v = String(b[g] ?? '');
       if (!(STAFF_MENU[g] as readonly string[]).includes(v)) {
         return NextResponse.json({ ok: false, error: `Please choose a ${g}.` }, { status: 422 });

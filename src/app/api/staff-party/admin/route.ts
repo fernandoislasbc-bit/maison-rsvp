@@ -35,9 +35,9 @@ export async function GET(req: Request) {
 
   const rows = await listRsvps();
   if (new URL(req.url).searchParams.get('format') === 'csv') {
-    const head = ['Name', 'Store', 'Reply', 'Main', 'Side', 'Note', 'Replied'];
+    const head = ['Name', 'Store', 'Reply', 'Main', 'Note', 'Replied'];
     const lines = [head.map(csvCell).join(',')].concat(rows.map(r => [
-      r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.side, r.msg,
+      r.name, r.team, r.att === 'yes' ? 'Attending' : 'Declined', r.main, r.msg,
       new Date(r.at).toLocaleString('en-CA', { timeZone: 'America/Vancouver' }),
     ].map(csvCell).join(',')));
     return new NextResponse('﻿' + lines.join('\r\n'), {
