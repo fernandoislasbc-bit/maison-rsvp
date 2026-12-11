@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Blanc de Blancs — Per Se Group Staff Party</title>
-<meta name="claude:search" content="An invitation and RSVP page for a team's annual all-white staff party. Guests enter through a faceted crystal that shatters to reveal a champagne-toast film, read the evening's highlights, dress code and venue, then accept or decline and pick their food-truck meal and drink. Deep espresso brown, warm white and crystal light, like a luxury maison's gala invitation, with an organiser list of every guest's choices.">
+<meta name="claude:search" content="An invitation and RSVP page for a team's annual all-white staff party. A champagne-toast film plays behind a crystal glass card holding the invitation details and the RSVP form, where guests accept or decline and pick their food-truck meal and drink; below are the evening's highlights, dress code and venue. Deep espresso brown, warm white and crystal light, like a luxury maison's gala invitation, with an organiser list of every guest's choices.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hushed, opulent, precise — a maison's private gala, never loud.
    IDEA: a cut-crystal object; light refracts off every edge and the invitation breaks open like glass.
-   PICTURE: the toast film graded in espresso, crystal glints drifting through it, a prismatic glass card.
+   PICTURE: the toast film graded in espresso behind a prismatic glass card that holds the RSVP.
    COLOUR and TYPE: espresso brown fields, warm white ink, bronze and prism highlights; Bodoni Moda + Inter.
-   LAYOUT: crystal gate → film hero → letter + venue → theme band → particulars → RSVP with menu → organiser. */
+   LAYOUT: film hero with details + RSVP form in one glass box → letter + venue → theme band → particulars → organiser. */
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{color-scheme:dark;--bg:#110a06;--bg2:#1a110b;--bg3:#231710;--ink:#f8f3ea;--mute:rgba(248,243,234,.82);--bronze:#c9a27b;--bronze2:#e8cfae;--line:rgba(232,207,174,.22);--glass:rgba(255,248,238,.05);--sd:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;--prism:conic-gradient(from var(--a),rgba(255,255,255,.95),rgba(232,207,174,.85),rgba(190,220,245,.8),rgba(245,200,220,.7),rgba(255,255,255,.95),rgba(201,162,123,.85),rgba(255,255,255,.95))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body.locked{overflow:hidden}
 h1,h2,h3{font-family:var(--sd);font-weight:400;line-height:1.04;letter-spacing:-.01em;text-wrap:balance;margin:0}
 .eyebrow{display:block;font:500 14px/1.3 var(--sans);letter-spacing:.04em;color:var(--bronze2);margin-bottom:14px}
 .crystal{background:linear-gradient(105deg,#fffaf2 0%,#fff 18%,#d7e6f3 30%,#fffdf8 42%,#ecd6b8 55%,#fff 68%,#dfe9f5 82%,#fffaf2 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes trackin{from{letter-spacing:.2em;filter:blur(12px);opacity:0}to{letter-spacing:-.01em;filter:blur(0);opacity:1}}
+@keyframes gemIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
 .prism{position:relative;isolation:isolate}
 .prism::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--prism);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.55;animation:spin 14s linear infinite;z-index:1}
 @keyframes spin{to{--a:360deg}}
@@ -37,65 +38,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="locked">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eef6"/></linearGradient>
         <linearGradient id="gB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead9"/><stop offset="1" stop-color="#b9cde0"/></linearGradient>
         <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#cdb79b"/></linearGradient></defs></svg>
-
-<!-- ============ CRYSTAL GATE (intro) ============ -->
-<style>
-#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px}
-#gatefx{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#gate.gone{display:none}
-.gin{display:grid;justify-items:center;gap:0;transition:opacity .35s ease,transform .5s ease,filter .5s ease}
-#gate.break .gin{opacity:0;transform:scale(1.06);filter:blur(6px)}
-.gem{width:clamp(92px,16vw,132px);height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(255,240,220,.25));opacity:0;transform:translateY(10px) scale(.9);animation:gemIn 1.8s cubic-bezier(.2,.7,.2,1) .2s forwards}
-@keyframes gemIn{to{opacity:1;transform:none}}
-.gem .sheen{animation:sheen 3.6s cubic-bezier(.5,0,.3,1) 1.4s infinite}
-@keyframes sheen{0%{transform:translateX(-150px)}55%,100%{transform:translateX(170px)}}
-#gate.break .gem{filter:drop-shadow(0 0 60px #fff) brightness(2)}
-.gline{width:0;height:1px;margin:28px 0 22px;background:linear-gradient(90deg,transparent,var(--bronze2),transparent);animation:line 1.6s cubic-bezier(.6,0,.2,1) 1s forwards}
-@keyframes line{to{width:min(320px,70vw)}}
-.gin .eyebrow,.gin .gdate,.gin .enter,.gin .ghint{opacity:0;animation:fade 1.2s ease forwards}
-.gin .eyebrow{animation-delay:1.5s;margin-bottom:12px}
-.gtitle{font-size:clamp(48px,9vw,104px);opacity:0;animation:trackin 2.2s cubic-bezier(.2,.7,.2,1) 1.7s forwards,shine 9s ease-in-out 4s infinite}
-@keyframes trackin{from{letter-spacing:.28em;filter:blur(14px);opacity:0}to{letter-spacing:-.01em;filter:blur(0);opacity:1}}
-@keyframes fade{to{opacity:1}}
-.gdate{margin:16px 0 34px;color:var(--mute);font-size:16px;animation-delay:2.6s!important}
-.enter{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 34px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:rgba(255,248,238,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:500 16px var(--sans);letter-spacing:.06em;animation-delay:3s!important;transition:background .4s,color .4s,transform .4s}
-.enter:hover{background:var(--ink);color:var(--bg);transform:translateY(-1px)}
-.ghint{margin-top:18px;font-size:13px;color:rgba(248,243,234,.6);animation-delay:3.3s!important}
-</style>
-<div id="gate" role="dialog" aria-label="Your invitation">
-  <canvas id="gatefx" aria-hidden="true"></canvas>
-  <div class="gin">
-    <svg class="gem" viewBox="0 0 120 112" aria-hidden="true">
-      <defs>
-        <linearGradient id="gS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <clipPath id="gClip"><polygon points="10,40 34,16 86,16 110,40 60,108"/></clipPath>
-      </defs>
-      <g stroke="rgba(255,255,255,.7)" stroke-width=".6" stroke-linejoin="round">
-        <polygon points="34,16 86,16 74,40 46,40" fill="url(#gA)"/>
-        <polygon points="10,40 34,16 46,40" fill="url(#gB)"/>
-        <polygon points="110,40 86,16 74,40" fill="url(#gB)"/>
-        <polygon points="34,16 46,40 60,16" fill="#f3f7fb" opacity=".9"/>
-        <polygon points="86,16 74,40 60,16" fill="#e9dccb" opacity=".9"/>
-        <polygon points="10,40 46,40 60,108" fill="url(#gC)"/>
-        <polygon points="46,40 74,40 60,108" fill="url(#gA)"/>
-        <polygon points="74,40 110,40 60,108" fill="url(#gB)"/>
-        <polygon points="46,40 60,40 60,108" fill="#ffffff" opacity=".35"/>
-      </g>
-      <g clip-path="url(#gClip)"><rect class="sheen" x="-30" y="-10" width="34" height="140" fill="url(#gS)" transform="rotate(18)"/></g>
-      <path d="M100 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" opacity=".9"><animate attributeName="opacity" values="0;1;0" dur="2.6s" repeatCount="indefinite"/></path>
-    </svg>
-    <span class="gline"></span>
-    <span class="eyebrow">Per Se Group · Annual Staff Party</span>
-    <h2 class="gtitle crystal">Blanc de Blancs</h2>
-    <p class="gdate">Monday, January 11 · Acquafarina</p>
-    <button class="enter prism" id="enter" type="button">Enter</button>
-    <p class="ghint">Best with sound on</p>
-  </div>
-</div>
 
 <!-- ============ NAV + HERO ============ -->
 <style>
@@ -104,26 +50,32 @@ button,input,textarea,select{font:inherit;color:inherit}
 .nav div{display:flex;align-items:center;gap:24px}.nav a{color:var(--ink);text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
 .nav .pill{background:var(--ink);color:var(--bg);opacity:1;padding:7px 16px;border-radius:999px;font-weight:500}
 @media(max-width:600px){.nav .hide{display:none}}
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:100px max(5vw,18px) 80px}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:clip;isolation:isolate;padding:96px max(4vw,14px) 80px}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-4;transform:scale(1.05);filter:sepia(.28) saturate(.85) contrast(1.06) brightness(.92)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-3;background:rgba(48,26,12,.38);mix-blend-mode:multiply}
 .hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(85% 75% at 50% 48%,rgba(17,10,6,.05),rgba(17,10,6,.78) 100%),linear-gradient(180deg,rgba(17,10,6,.6),transparent 26%,transparent 72%,var(--bg))}
-#glints{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.inv{width:min(680px,100%);text-align:center;padding:clamp(36px,6vw,62px) clamp(22px,5vw,58px);background:linear-gradient(160deg,rgba(255,248,238,.10),rgba(255,248,238,.03) 40%,rgba(17,10,6,.35));backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border-radius:32px;box-shadow:0 40px 100px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.inv{width:min(1180px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:start;text-align:left;padding:clamp(30px,4.5vw,56px) clamp(20px,4vw,52px);background:linear-gradient(160deg,rgba(255,248,238,.10),rgba(255,248,238,.03) 40%,rgba(17,10,6,.35));backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border-radius:32px;box-shadow:0 40px 100px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
 .inv>*{opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 body.ready .inv>*{opacity:1;transform:none}
-body.ready .inv>*:nth-child(3){transition-delay:.2s}body.ready .inv>*:nth-child(4){transition-delay:.45s}body.ready .inv>*:nth-child(5){transition-delay:.6s}body.ready .inv>*:nth-child(6){transition-delay:.75s}body.ready .inv>*:nth-child(7){transition-delay:.9s}
-.inv h1{font-size:clamp(50px,9.4vw,98px);padding-bottom:.06em}
+body.ready .inv>*:nth-child(3){transition-delay:.35s}
+.info{position:sticky;top:96px}
+.rs{padding-left:clamp(0px,4vw,52px);border-left:1px solid var(--line)}
+.rs h2{font-size:clamp(32px,3.6vw,44px)}
+.rs .lead{color:var(--mute);margin:8px 0 24px;font-size:16px}
+.dress{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.inv{grid-template-columns:minmax(0,1fr);text-align:center}.info{position:static}.info .when,.info .count{justify-content:center;margin-inline:auto}.rs{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:28px;text-align:left}.rs h2,.rs .lead{text-align:center}}
+.inv h1{font-size:clamp(48px,6.6vw,88px);padding-bottom:.06em}
 body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 9s ease-in-out 2.2s infinite}
-.inv .sub{color:var(--mute);margin:16px auto 26px;max-width:42ch}
-.when{display:flex;justify-content:center;flex-wrap:wrap;border-block:1px solid var(--line);margin:0 auto 28px;max-width:540px}
+.inv .sub{color:var(--mute);margin:16px 0 26px;max-width:42ch}
+@media(max-width:900px){.inv .sub{margin-inline:auto}}
+.when{display:flex;justify-content:flex-start;flex-wrap:wrap;border-block:1px solid var(--line);margin:0 0 26px;max-width:540px}
 .when div{flex:1 1 140px;padding:14px 10px}
 .when div+div{border-left:1px solid var(--line)}
 .when b{display:block;font:400 clamp(19px,2.6vw,24px)/1.15 var(--sd);color:var(--ink);white-space:nowrap}
 .when span{font-size:13px;color:var(--mute)}
 @media(max-width:600px){.when div:nth-child(3){border-left:0;border-top:1px solid var(--line);flex-basis:100%}}
-.count{display:flex;justify-content:center;gap:clamp(8px,2vw,14px);margin-bottom:30px}
-.count div{width:clamp(60px,14vw,78px);padding:12px 0 8px;border-radius:16px;background:rgba(255,248,238,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(232,207,174,.14)}
+.count{display:flex;justify-content:flex-start;gap:clamp(8px,2vw,14px);margin-bottom:24px}
+.count div{width:clamp(60px,14vw,78px);text-align:center;padding:12px 0 8px;border-radius:16px;background:rgba(255,248,238,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(232,207,174,.14)}
 .count b{display:block;font:400 clamp(28px,5vw,36px)/1 var(--sd);font-variant-numeric:lining-nums tabular-nums}
 .count span{font-size:12px;color:var(--mute)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:500 16px var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
@@ -134,21 +86,60 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
 </style>
 <nav class="nav" aria-label="Page"><b>Per Se Group</b><div><a class="hide" href="#letter">The evening</a><a class="hide" href="#details">Details</a><a class="pill" href="#rsvp">RSVP</a></div></nav>
 <header class="hero" id="top">
-  <video id="film" src="toast.mp4" poster="poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
-  <canvas id="glints" aria-hidden="true"></canvas>
+  <video id="film" src="toast.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="inv prism">
-    <span class="eyebrow">Per Se Group · Annual Staff Party</span>
-    <h1 class="crystal">Blanc de Blancs</h1>
-    <p class="sub">A glamorous all-white evening to celebrate another incredible year together and welcome the new one in style.</p>
-    <div class="when">
-      <div><b>Mon, Jan 11</b><span>2027</span></div>
-      <div><b>6:30 – 9:30 pm</b><span>doors at 6:30</span></div>
-      <div><b>Acquafarina</b><span>location</span></div>
+    <div class="info">
+      <span class="eyebrow">Per Se Group · Annual Staff Party</span>
+      <h1 class="crystal">Blanc de Blancs</h1>
+      <p class="sub">A glamorous all-white evening to celebrate another incredible year together and welcome the new one in style.</p>
+      <div class="when">
+        <div><b>Mon, Jan 11</b><span>2027</span></div>
+        <div><b>6:30 – 9:30 pm</b><span>doors at 6:30</span></div>
+        <div><b>Acquafarina</b><span>location</span></div>
+      </div>
+      <div class="count" aria-label="Countdown to the party">
+        <div><b id="cd-d">00</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>mins</span></div><div><b id="cd-s">00</b><span>secs</span></div>
+      </div>
+      <p class="dress">Dress code: all white · Bring cash for the raffle &amp; 50/50</p>
     </div>
-    <div class="count" aria-label="Countdown to the party">
-      <div><b id="cd-d">00</b><span>days</span></div><div><b id="cd-h">00</b><span>hours</span></div><div><b id="cd-m">00</b><span>mins</span></div><div><b id="cd-s">00</b><span>secs</span></div>
+    <div class="rs" id="rsvp">
+      <h2>Kindly reply</h2>
+      <p class="lead">RSVP is necessary by Thursday, December 31. You can come back and change your reply until then.</p>
+      <form id="form" class="rsform" novalidate>
+      <div class="two">
+        <div class="f"><label class="lb" for="name">Your full name</label><input class="fld" id="name" autocomplete="name" maxlength="80"></div>
+        <div class="f"><label class="lb" for="team">Your store / location</label><input class="fld" id="team" maxlength="60" placeholder="Where you work"></div>
+      </div>
+      <fieldset class="f"><legend>Your reply</legend>
+        <div class="choice">
+          <label><input type="radio" name="att" value="yes"><span><em>Joyfully accepts</em><small>I'll be there in white</small></span></label>
+          <label><input type="radio" name="att" value="no"><span><em>Regretfully declines</em><small>I'll toast from afar</small></span></label>
+        </div>
+        <p class="err" id="attErr" role="alert"></p>
+      </fieldset>
+      <div class="when-yes off" id="yesOnly"><div>
+        <div class="menuhead"><h3>Choose your meal</h3><p>From the Red Truck food truck menu — one main, one side and one drink.</p></div>
+        <fieldset class="f"><legend>Main</legend><div class="menu" id="mMain"></div><p class="err" id="eMain" role="alert"></p></fieldset>
+        <fieldset class="f"><legend>Side</legend><div class="menu" id="mSide"></div><p class="err" id="eSide" role="alert"></p></fieldset>
+        <fieldset class="f"><legend>Drink</legend><div class="menu" id="mDrink"></div><p class="err" id="eDrink" role="alert"></p></fieldset>
+        <div class="f"><label class="lb" for="song">A song request for the DJ (optional)</label><input class="fld" id="song" maxlength="100" placeholder="Artist — song title"></div>
+      </div></div>
+      <div class="f"><label class="lb" for="msg">A note for the organisers (optional)</label><textarea class="fld" id="msg" maxlength="400" placeholder="Anything we should know"></textarea></div>
+      <button class="btn" type="submit" id="send">Send my RSVP</button>
+      <p class="note" id="saveNote">Your reply and meal choice go to the party organisers only.</p>
+    </form>
+      <div class="done" id="done" hidden>
+      <svg class="gem2" viewBox="0 0 120 112" aria-hidden="true"><g stroke="rgba(255,255,255,.7)" stroke-width=".6"><polygon points="34,16 86,16 74,40 46,40" fill="url(#gA)"/><polygon points="10,40 34,16 46,40" fill="url(#gB)"/><polygon points="110,40 86,16 74,40" fill="url(#gB)"/><polygon points="10,40 46,40 60,108" fill="url(#gC)"/><polygon points="46,40 74,40 60,108" fill="url(#gA)"/><polygon points="74,40 110,40 60,108" fill="url(#gB)"/></g></svg>
+      <span class="eyebrow" id="doneScript" style="margin-top:16px">Cheers!</span>
+      <h3 class="crystal" id="doneTitle">We'll see you there</h3>
+      <p id="doneText"></p>
+      <dl class="order" id="order"></dl>
+      <div class="row">
+        <a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <button class="btn ghost" id="edit" type="button">Change my RSVP</button>
+      </div>
     </div>
-    <a class="btn" href="#rsvp">RSVP by December 31</a>
+    </div>
   </div>
   <button class="sound" id="sound" aria-label="Turn sound on" title="Sound">♪</button>
 </header>
@@ -202,7 +193,7 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
 .statement::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 50%,transparent,rgba(17,10,6,.6)),linear-gradient(var(--bg),transparent 16%,transparent 84%,var(--bg2))}
 .statement h2{font-size:clamp(56px,11vw,140px);line-height:.96;letter-spacing:-.02em}
 .statement p{margin:24px auto 0;max-width:40ch;color:var(--mute);font-size:19px}
-.hair{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 0;color:var(--bronze2);font-size:13px}
+.hair{display:flex;align-items:center;justify-content:center;gap:0;margin:30px auto 0;color:var(--bronze2);font-size:13px}
 .hair::before,.hair::after{content:"";width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--bronze2))}.hair::after{transform:scaleX(-1)}
 </style>
 <section class="statement" aria-label="Theme">
@@ -211,7 +202,7 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
     <span class="eyebrow">The theme</span>
     <h2 class="crystal">An evening<br>in white.</h2>
     <p>Crisp whites, champagne elegance and understated luxury. Dress to impress in your most glamorous white ensemble.</p>
-    <div class="hair" aria-hidden="true">✦</div>
+    <div class="hair" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -247,8 +238,6 @@ body.ready .inv h1{animation:trackin 2s cubic-bezier(.2,.7,.2,1) .1s both,shine 
 
 <!-- ============ RSVP ============ -->
 <style>
-#rsvp{background:linear-gradient(var(--bg2),var(--bg) 40%)}
-.rsvp{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .rsvp .head{text-align:center}
 .rsvp h2{font-size:clamp(42px,6vw,64px)}
 .rsvp .lead{text-align:center;color:var(--mute);margin:14px auto 38px;max-width:48ch}
@@ -278,17 +267,18 @@ textarea.fld{min-height:96px;resize:vertical}
 .menuhead{text-align:center;margin:8px 0 20px;padding-top:24px;border-top:1px solid var(--line)}
 .menuhead h3{font-size:30px}
 .menuhead p{margin:6px 0 0;font-size:14px;color:var(--mute)}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .menu label{position:relative;cursor:pointer;display:block}
-.menu span{display:block;height:100%;padding:13px 15px 13px 42px;border-radius:16px;background:rgba(255,248,238,.035);box-shadow:inset 0 0 0 1px rgba(248,243,234,.16);transition:all .3s;position:relative}
+.menu span{display:block;height:100%;padding:11px 13px 11px 40px;border-radius:16px;background:rgba(255,248,238,.035);box-shadow:inset 0 0 0 1px rgba(248,243,234,.16);transition:all .3s;position:relative}
 .menu span::before{content:"";position:absolute;left:15px;top:16px;width:15px;height:15px;transform:rotate(45deg);border:1.4px solid rgba(248,243,234,.55);border-radius:2px;transition:all .3s}
 .menu b{display:block;font-weight:500;font-size:16px;line-height:1.3}
-.menu small{display:block;font-size:13px;color:var(--mute);line-height:1.4;margin-top:3px}
+.menu small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:3px}
 .menu i{font-style:normal;font-size:12px;color:#b9e3b0;box-shadow:inset 0 0 0 1px rgba(185,227,176,.5);border-radius:999px;padding:1px 8px;margin-left:7px;white-space:nowrap}
 .menu input:checked+span{background:rgba(255,248,238,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 0 24px rgba(255,245,230,.12)}
 .menu input:checked+span::before{background:linear-gradient(135deg,#fff,#dfe9f5 50%,#f0dcc0);border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.7)}
 .err{color:#ffab9e;font-size:14px;min-height:1.2em;margin:5px 0 0}
-.panel .btn{width:100%}
+.rsform .btn,.done .btn{width:100%}
+.done .row .btn{width:auto}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:14px 0 0}
 .done{text-align:center}
 .done h3{font-size:clamp(36px,5vw,48px);margin:10px 0 12px}
@@ -299,48 +289,7 @@ textarea.fld{min-height:96px;resize:vertical}
 .done .gem2{width:84px;margin:0 auto;display:block;animation:gemIn 1.4s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:600px){.two,.menu{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="rsvp">
-  <div class="wrap rsvp">
-    <div class="head reveal"><span class="eyebrow">Répondez s'il vous plaît</span><h2>Will you raise a glass with us?</h2></div>
-    <p class="lead reveal">RSVP is necessary — kindly reply by Thursday, December 31, so we can finalise arrangements. You can come back and change your reply until then.</p>
 
-    <form id="form" class="panel prism reveal" novalidate>
-      <div class="two">
-        <div class="f"><label class="lb" for="name">Your full name</label><input class="fld" id="name" autocomplete="name" maxlength="80"></div>
-        <div class="f"><label class="lb" for="team">Your store / location</label><input class="fld" id="team" maxlength="60" placeholder="Where you work"></div>
-      </div>
-      <fieldset class="f"><legend>Your reply</legend>
-        <div class="choice">
-          <label><input type="radio" name="att" value="yes"><span><em>Joyfully accepts</em><small>I'll be there in white</small></span></label>
-          <label><input type="radio" name="att" value="no"><span><em>Regretfully declines</em><small>I'll toast from afar</small></span></label>
-        </div>
-        <p class="err" id="attErr" role="alert"></p>
-      </fieldset>
-      <div class="when-yes off" id="yesOnly"><div>
-        <div class="menuhead"><h3>Choose your meal</h3><p>From the Red Truck food truck menu — one main, one side and one drink.</p></div>
-        <fieldset class="f"><legend>Main</legend><div class="menu" id="mMain"></div><p class="err" id="eMain" role="alert"></p></fieldset>
-        <fieldset class="f"><legend>Side</legend><div class="menu" id="mSide"></div><p class="err" id="eSide" role="alert"></p></fieldset>
-        <fieldset class="f"><legend>Drink</legend><div class="menu" id="mDrink"></div><p class="err" id="eDrink" role="alert"></p></fieldset>
-        <div class="f"><label class="lb" for="song">A song request for the DJ (optional)</label><input class="fld" id="song" maxlength="100" placeholder="Artist — song title"></div>
-      </div></div>
-      <div class="f"><label class="lb" for="msg">A note for the organisers (optional)</label><textarea class="fld" id="msg" maxlength="400" placeholder="Anything we should know"></textarea></div>
-      <button class="btn" type="submit" id="send">Send my RSVP</button>
-      <p class="note" id="saveNote">Your reply and meal choice go to the party organisers only.</p>
-    </form>
-
-    <div class="panel prism done" id="done" hidden>
-      <svg class="gem2" viewBox="0 0 120 112" aria-hidden="true"><g stroke="rgba(255,255,255,.7)" stroke-width=".6"><polygon points="34,16 86,16 74,40 46,40" fill="url(#gA)"/><polygon points="10,40 34,16 46,40" fill="url(#gB)"/><polygon points="110,40 86,16 74,40" fill="url(#gB)"/><polygon points="10,40 46,40 60,108" fill="url(#gC)"/><polygon points="46,40 74,40 60,108" fill="url(#gA)"/><polygon points="74,40 110,40 60,108" fill="url(#gB)"/></g></svg>
-      <span class="eyebrow" id="doneScript" style="margin-top:16px">Cheers!</span>
-      <h3 class="crystal" id="doneTitle">We'll see you there</h3>
-      <p id="doneText"></p>
-      <dl class="order" id="order"></dl>
-      <div class="row">
-        <a class="btn" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
-        <button class="btn ghost" id="edit" type="button">Change my RSVP</button>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ ORGANISER VIEW (owner / editors only) ============ -->
 <style>
@@ -404,7 +353,7 @@ footer .gem3{width:64px;opacity:.95}
 <script>
 {
 const $ = id => document.getElementById(id);
-const film = $('film'), gate = $('gate'), soundBtn = $('sound');
+const film = $('film'), soundBtn = $('sound');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PARTY = new Date(2027, 0, 11, 18, 30, 0);
 
@@ -427,79 +376,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 function menuHTML(group){ return MENU[group].map(([n,d,tag],i) => `<label><input type="radio" name="${group}" value="${esc(n)}" id="${group}${i}"><span><b>${esc(n)}${tag ? `<i>${tag}</i>` : ''}</b><small>${esc(d)}</small></span></label>`).join(''); }
 $('mMain').innerHTML = menuHTML('main'); $('mSide').innerHTML = menuHTML('side'); $('mDrink').innerHTML = menuHTML('drink');
 
-/* ---- crystal gate: draws the dark field, then shatters it into glass shards ---- */
-const gc = $('gatefx'), gx = gc.getContext('2d');
-let gW = 0, gH = 0, bgPat = null, shards = [], shattering = false, glowPhase = 0;
-function paintGate(ctx, W, H){
-  const g = ctx.createRadialGradient(W/2, H*.44, 0, W/2, H*.44, Math.max(W,H)*.8);
-  g.addColorStop(0, '#2d1c11'); g.addColorStop(.5, '#170e08'); g.addColorStop(1, '#090503');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 70; i++){ const x = Math.random()*W, y = Math.random()*H, r = Math.random()*1.1+.2; ctx.fillStyle = `rgba(255,244,226,${Math.random()*.35+.05})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); }
-}
-function sizeGate(){
-  const r = devicePixelRatio || 1; gW = innerWidth; gH = innerHeight;
-  gc.width = gW*r; gc.height = gH*r; gx.setTransform(r,0,0,r,0,0);
-  const off = document.createElement('canvas'); off.width = gW; off.height = gH; paintGate(off.getContext('2d'), gW, gH);
-  bgPat = gx.createPattern(off, 'no-repeat');
-  if (!shattering){ gx.fillStyle = bgPat; gx.fillRect(0, 0, gW, gH); }
-}
-sizeGate(); addEventListener('resize', () => { if (!shattering && !gate.classList.contains('gone')) sizeGate(); });
-
-function buildShards(){
-  const cols = gW < 640 ? 7 : 13, rows = gW < 640 ? 11 : 8, cw = gW/cols, ch = gH/rows, pts = [];
-  for (let j = 0; j <= rows; j++){ pts[j] = []; for (let i = 0; i <= cols; i++){
-    const edge = i === 0 || j === 0 || i === cols || j === rows;
-    pts[j][i] = [i*cw + (edge ? 0 : (Math.random()-.5)*cw*.7), j*ch + (edge ? 0 : (Math.random()-.5)*ch*.7)]; } }
-  const cx = gW/2, cy = gH*.46, maxD = Math.hypot(gW, gH)/2;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
-    const a = pts[j][i], b = pts[j][i+1], c = pts[j+1][i+1], d = pts[j+1][i];
-    const tris = Math.random() < .5 ? [[a,b,c],[a,c,d]] : [[a,b,d],[b,c,d]];
-    for (const t of tris){
-      const mx = (t[0][0]+t[1][0]+t[2][0])/3, my = (t[0][1]+t[1][1]+t[2][1])/3;
-      const dx = mx - cx, dy = my - cy, dist = Math.hypot(dx, dy) || 1, k = dist/maxD;
-      shards.push({ t, mx, my, vx: dx/dist*(260 + Math.random()*420), vy: dy/dist*(260 + Math.random()*420) - 120, g: 900 + Math.random()*500,
-        rot: (Math.random()-.5)*5, delay: k*.28 + Math.random()*.06, glint: Math.random() < .35 });
-    }
-  }
-}
-function drawShards(now){
-  const el = (now - drawShards.t0)/1000;
-  gx.clearRect(0, 0, gW, gH);
-  let alive = false;
-  for (const s of shards){
-    const t = Math.max(0, el - s.delay);
-    const p = Math.min(1, t/1.25);
-    if (p >= 1) continue; alive = true;
-    const ox = s.vx*t, oy = s.vy*t + .5*s.g*t*t, ang = s.rot*t, sc = 1 - p*.35;
-    gx.save();
-    gx.translate(s.mx + ox, s.my + oy); gx.rotate(ang); gx.scale(sc, sc); gx.translate(-s.mx, -s.my);
-    gx.beginPath(); gx.moveTo(s.t[0][0], s.t[0][1]); gx.lineTo(s.t[1][0], s.t[1][1]); gx.lineTo(s.t[2][0], s.t[2][1]); gx.closePath();
-    gx.globalAlpha = 1 - p*p;
-    gx.fillStyle = bgPat; gx.fill();
-    if (s.glint && t > 0){ gx.fillStyle = `rgba(255,250,240,${.22*(1-p)})`; gx.fill(); }
-    gx.strokeStyle = `rgba(255,246,232,${(t > 0 ? .75 : .25)*(1-p)})`; gx.lineWidth = 1; gx.stroke();
-    gx.restore();
-  }
-  if (el < .35){ const fl = 1 - el/.35; const rg = gx.createRadialGradient(gW/2, gH*.46, 0, gW/2, gH*.46, Math.max(gW,gH)*.6); rg.addColorStop(0, `rgba(255,252,245,${.85*fl})`); rg.addColorStop(1, 'rgba(255,252,245,0)'); gx.fillStyle = rg; gx.fillRect(0,0,gW,gH); }
-  if (alive) requestAnimationFrame(drawShards); else finishGate();
-}
-let opened = false;
-function finishGate(){ gate.classList.add('gone'); }
-function openInvite(){
-  if (opened) return; opened = true;
-  document.body.classList.remove('locked');
-  try { film.currentTime = 0; film.muted = false; film.volume = .7; } catch(e){}
-  film.play().catch(() => { film.muted = true; film.play().catch(()=>{}); syncSound(); });
-  syncSound();
-  if (reduce){ gate.style.transition = 'opacity .6s'; gate.style.opacity = 0; setTimeout(finishGate, 600); document.body.classList.add('ready'); return; }
-  gate.classList.add('break');
-  setTimeout(() => { shattering = true; buildShards(); drawShards.t0 = performance.now(); requestAnimationFrame(drawShards); }, 260);
-  setTimeout(() => document.body.classList.add('ready'), 700);
-}
-$('enter').addEventListener('click', openInvite);
-addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openInvite(); } });
+/* ---- film starts muted on load; the button turns sound on ---- */
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+film.play().catch(() => {});
 function syncSound(){ soundBtn.textContent = film.muted ? '♪' : '❚❚'; soundBtn.setAttribute('aria-label', film.muted ? 'Turn sound on' : 'Mute sound'); soundBtn.style.opacity = film.muted ? .75 : 1; }
-soundBtn.addEventListener('click', () => { film.muted = !film.muted; film.play().catch(()=>{}); syncSound(); });
+soundBtn.addEventListener('click', () => { film.muted = !film.muted; if (!film.muted) film.volume = .7; film.play().catch(()=>{}); syncSound(); });
+syncSound();
 
 /* ---- countdown ---- */
 const pad = n => String(n).padStart(2, '0');
@@ -511,32 +393,6 @@ function tick(){
   $('cd-d').textContent = pad(d); $('cd-h').textContent = pad(h); $('cd-m').textContent = pad(m); $('cd-s').textContent = pad(s);
 }
 tick(); setInterval(tick, 1000);
-
-/* ---- crystal glints drifting over the film ---- */
-const gl = $('glints'), lx = gl.getContext('2d');
-let motes = [];
-function sizeGl(){ const r = devicePixelRatio || 1; gl.width = gl.clientWidth*r; gl.height = gl.clientHeight*r; lx.setTransform(r,0,0,r,0,0); }
-const glRO = new ResizeObserver(sizeGl); glRO.observe(gl);
-function mote(y){ const W = gl.clientWidth || innerWidth, H = gl.clientHeight || innerHeight, star = Math.random() < .22;
-  return { x: Math.random()*W, y: y ?? H + 10, r: star ? Math.random()*5+3 : Math.random()*1.3+.3, v: Math.random()*.35+.08, w: Math.random()*6.28, star, a: Math.random()*.5+.35, f: Math.random()*.03+.01 }; }
-for (let i = 0; i < 80; i++) motes.push(mote(Math.random()*innerHeight));
-function glLoop(){
-  const W = gl.clientWidth, H = gl.clientHeight; lx.clearRect(0,0,W,H);
-  for (const m of motes){
-    m.y -= m.v; m.w += m.f; m.x += Math.sin(m.w)*.25;
-    if (m.y < -12) Object.assign(m, mote());
-    const tw = .5 + .5*Math.sin(m.w*4);
-    if (m.star){
-      const L = m.r*(.6 + tw*.9), al = m.a*tw;
-      const g = lx.createRadialGradient(m.x, m.y, 0, m.x, m.y, L*1.4); g.addColorStop(0, `rgba(255,255,255,${al*.6})`); g.addColorStop(1, 'rgba(255,255,255,0)');
-      lx.fillStyle = g; lx.beginPath(); lx.arc(m.x, m.y, L*1.4, 0, 6.283); lx.fill();
-      lx.strokeStyle = `rgba(255,253,248,${al})`; lx.lineWidth = .8; lx.beginPath();
-      lx.moveTo(m.x - L*2.2, m.y); lx.lineTo(m.x + L*2.2, m.y); lx.moveTo(m.x, m.y - L*2.2); lx.lineTo(m.x, m.y + L*2.2); lx.stroke();
-    } else { lx.fillStyle = `rgba(255,240,220,${m.a*(.5+.5*tw)})`; lx.beginPath(); lx.arc(m.x, m.y, m.r, 0, 6.283); lx.fill(); }
-  }
-  requestAnimationFrame(glLoop);
-}
-if (!reduce) glLoop();
 
 /* ---- crystal shard burst (after replying) ---- */
 const sc = $('shards'), sx = sc.getContext('2d'); let bits = [], running = false;
