@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { adminOk, listRsvps } from '@/lib/staff-party-db';
 
-/* GET with header x-admin-password → every reply (JSON), or ?format=csv for a spreadsheet. */
+/* GET → every reply (JSON), or ?format=csv for a spreadsheet.
+   Open to anyone with the link while STAFF_PARTY_ADMIN_PASSWORD is unset (the organiser's choice);
+   once that variable is set, the x-admin-password header must match it. */
 
 const fails = new Map<string, { n: number; t: number }>();
 function blocked(ip: string): boolean {
@@ -23,11 +25,9 @@ const csvCell = (v: unknown) => {
 
 export async function GET(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
-  if (!process.env.STAFF_PARTY_ADMIN_PASSWORD) {
-    return NextResponse.json({ ok: false, error: 'not_configured' }, { status: 503 });
-  }
-  if (blocked(ip)) return NextResponse.json({ ok: false, error: 'Too many attempts — try again in 15 minutes.' }, { status: 429 });
-  if (!adminOk(req.headers.get('x-admin-password'))) {
+  const locked = !!process.env.STAFF_PARTY_ADMIN_PASSWORD;
+  if (locked && blocked(ip)) return NextResponse.json({ ok: false, error: 'Too many attempts — try again in 15 minutes.' }, { status: 429 });
+  if (locked && !adminOk(req.headers.get('x-admin-password'))) {
     failed(ip);
     await new Promise(r => setTimeout(r, 800));
     return NextResponse.json({ ok: false, error: 'That password is not right.' }, { status: 401 });
@@ -48,5 +48,5 @@ export async function GET(req: Request) {
       },
     });
   }
-  return NextResponse.json({ ok: true, rows }, { headers: { 'Cache-Control': 'no-store' } });
+  return NextResponse.json({ ok: true, rows, locked }, { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }
