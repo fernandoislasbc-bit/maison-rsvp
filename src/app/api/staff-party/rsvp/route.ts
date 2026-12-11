@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { STAFF_MENU, getRsvp, saveRsvp, type StaffRsvp } from '@/lib/staff-party-db';
+import { STAFF_MENU, STAFF_STORES, getRsvp, saveRsvp, type StaffRsvp } from '@/lib/staff-party-db';
 
 /* GET ?id=…  → the guest's own reply (the id is an unguessable token kept on their device)
-   POST {id?, name, team, att, main, side, drink, song, msg} → saves the reply, returns {ok, id} */
+   POST {id?, name, team (one of the four stores), att, main, side, msg} → saves the reply, returns {ok, id} */
 
 const hits = new Map<string, { n: number; t: number }>();
 // Generous on purpose: whole stores may reply from one shared Wi-Fi (one IP).
@@ -36,23 +36,23 @@ export async function POST(req: Request) {
   const att = b.att === 'yes' || b.att === 'no' ? b.att : null;
   const r: StaffRsvp = {
     name: clean(b.name, 80),
-    team: clean(b.team, 60),
+    team: (STAFF_STORES as readonly string[]).includes(String(b.team ?? '')) ? String(b.team) : '',
     att: att ?? 'no',
-    main: '', side: '', drink: '', song: '',
+    main: '', side: '',
     msg: clean(b.msg, 400),
     at: Date.now(),
   };
   if (!r.name) return NextResponse.json({ ok: false, error: 'Please enter your name.' }, { status: 422 });
+  if (!r.team) return NextResponse.json({ ok: false, error: 'Please choose your store.' }, { status: 422 });
   if (!att) return NextResponse.json({ ok: false, error: 'Please choose accept or decline.' }, { status: 422 });
   if (att === 'yes') {
-    for (const g of ['main', 'side', 'drink'] as const) {
+    for (const g of ['main', 'side'] as const) {
       const v = String(b[g] ?? '');
       if (!(STAFF_MENU[g] as readonly string[]).includes(v)) {
         return NextResponse.json({ ok: false, error: `Please choose a ${g}.` }, { status: 422 });
       }
       r[g] = v;
     }
-    r.song = clean(b.song, 100);
   }
 
   try {

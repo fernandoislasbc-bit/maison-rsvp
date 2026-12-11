@@ -11,10 +11,11 @@ import { mkdir, readFile, writeFile, rename } from 'fs/promises';
 const DATA_DIR = path.join(process.cwd(), '.staff-party-data');
 const DB_PATH = path.join(DATA_DIR, 'rsvps.json');
 
+export const STAFF_STORES = ['Acquafarina', 'Ciclo', 'Social Corner Coal Harbour', 'Social Corner Yaletown'] as const;
+
 export const STAFF_MENU = {
   main: ['Hamburger', 'Cheeseburger', 'Bacon cheeseburger', 'Vegetarian burger', 'Plain dog', 'Red Truck dog', 'Smoked brisket sandwich', 'Smoked chicken sandwich'],
   side: ['Fries', 'Garlic fries', 'No side'],
-  drink: ['Red Truck water', 'Assorted pop', 'San Pellegrino'],
 } as const;
 
 export type StaffRsvp = {
@@ -23,8 +24,8 @@ export type StaffRsvp = {
   att: 'yes' | 'no';
   main: string;
   side: string;
-  drink: string;
-  song: string;
+  drink?: string; // older replies only; no longer asked
+  song?: string;  // older replies only; no longer asked
   msg: string;
   at: number;
 };
