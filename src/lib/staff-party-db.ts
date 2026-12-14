@@ -1,14 +1,17 @@
 /* ─────────────────────────────────────────────────────────────
    Per Se Group — Blanc de Blancs staff party RSVPs.
-   A file-backed store on the server (.staff-party-data/rsvps.json),
-   same approach as the Neil & Riley store. Server-only.
+   A file-backed store on the server. It lives OUTSIDE the app folder
+   (~/.staff-party-data/rsvps.json, or STAFF_PARTY_DATA_DIR if set),
+   because Hostinger replaces the app folder on every deploy. Server-only.
    ───────────────────────────────────────────────────────────── */
 
+import os from 'os';
 import path from 'path';
 import { randomBytes, timingSafeEqual } from 'crypto';
-import { mkdir, readFile, writeFile, rename } from 'fs/promises';
+import { mkdir, readFile, writeFile, rename, copyFile, access } from 'fs/promises';
 
-const DATA_DIR = path.join(process.cwd(), '.staff-party-data');
+const DATA_DIR = process.env.STAFF_PARTY_DATA_DIR || path.join(os.homedir(), '.staff-party-data');
+const LEGACY_PATH = path.join(process.cwd(), '.staff-party-data', 'rsvps.json');
 const DB_PATH = path.join(DATA_DIR, 'rsvps.json');
 
 export const STAFF_STORES = ['Acquafarina', 'Ciclo', 'Social Corner Coal Harbour', 'Social Corner Yaletown'] as const;
@@ -33,7 +36,18 @@ type Db = Record<string, StaffRsvp>;
 const MAX_RSVPS = 3000;
 export const ID_RE = /^[a-f0-9]{32}$/;
 
+/* One-time move: replies saved by the old version inside the app folder are copied out on first use. */
+let migrated: Promise<void> | null = null;
+function migrate(): Promise<void> {
+  migrated ??= (async () => {
+    try { await access(DB_PATH); return; } catch {}
+    try { await access(LEGACY_PATH); await mkdir(DATA_DIR, { recursive: true }); await copyFile(LEGACY_PATH, DB_PATH); } catch {}
+  })();
+  return migrated;
+}
+
 async function read(): Promise<Db> {
+  await migrate();
   try {
     const d = JSON.parse(await readFile(DB_PATH, 'utf8'));
     return d && typeof d === 'object' ? (d as Db) : {};
@@ -71,6 +85,11 @@ export async function listRsvps(): Promise<StaffRsvp[]> {
 export function saveRsvp(id: string | null, r: StaffRsvp): Promise<string | null> {
   return write(db => {
     let key = id && ID_RE.test(id) && db[id] ? id : null;
+    if (!key) {
+      // Same person replying again from a device whose id is no longer known: update their reply, don't duplicate it.
+      const norm = (v: string) => v.trim().toLowerCase().replace(/\s+/g, ' ');
+      key = Object.keys(db).find(k => norm(db[k].name) === norm(r.name) && db[k].team === r.team) ?? null;
+    }
     if (!key) {
       if (Object.keys(db).length >= MAX_RSVPS) return null;
       key = randomBytes(16).toString('hex');
